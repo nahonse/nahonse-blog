@@ -1,29 +1,29 @@
 <!doctype html><html><head><meta charset="utf-8">
-<!-- 네이버 블로그 타이틀 이미지(가로 966, 세로 240). 사이트 홈 머리(보라+금색, 고양이·강아지)와 같은 느낌. 만들기:
-     chrome --headless=new --hide-scrollbars --window-size=966,240 --virtual-time-budget=8000
+<!-- 네이버 블로그 타이틀 이미지(가로 966, 세로 240). 2026-11-28 개편: 왼쪽 프로필 원 + 큰 이름 + 오른쪽 캐릭터 줄(옛 판은 git 기록). 만들기:
+     chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=966,240 --virtual-time-budget=8000
             --screenshot="assets/brand/naver-title.png" "file:///.../_tools/naver-title.html" -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;width:966px;height:240px;overflow:hidden}
-.t{position:relative;width:966px;height:240px;background:linear-gradient(100deg,#1c0d3c 0%,#2f1862 60%,#3a1f72 100%);font-family:"Noto Sans KR";overflow:hidden}
-.ring{position:absolute;border:2px solid #c7ad89;border-radius:50%;opacity:.14}
-.txt{position:absolute;left:64px;top:46px}
-.bar{width:52px;height:4px;border-radius:2px;background:#c7ad89;margin-bottom:16px}
-h1{margin:0;font-size:54px;font-weight:900;color:#f1e7d6;letter-spacing:-1px;line-height:1.1}
-h1 b{color:#c7ad89}
-p{margin:12px 0 0;font-size:22px;font-weight:500;color:#e2d3bd}
-small{display:block;margin-top:8px;font-size:16px;color:#c7ad89;opacity:.8;letter-spacing:1px}
-.c{position:absolute;bottom:-6px;height:215px}
+.t{position:relative;width:966px;height:240px;background:linear-gradient(100deg,#1c0d3c 0%,#2f1862 45%,#6a4fa8 75%,#d9cdef 100%);font-family:"Noto Sans KR";overflow:hidden}
+/* 프로필 사진의 원(1080 중 지름 940)만 보이게 */
+.logo{position:absolute;left:36px;top:38px;width:164px;height:164px;border-radius:50%;background:url(../assets/brand/insta-profile.png) center/188px 188px;box-shadow:0 0 0 5px rgba(255,255,255,.18)}
+.txt{position:absolute;left:228px;top:46px}
+h1{margin:0;font-size:68px;font-weight:900;color:#fff;letter-spacing:-2px;line-height:1}
+p{margin:16px 0 0;font-size:23px;font-weight:700;color:#f1e7d6;letter-spacing:-.5px}
+small{display:block;margin-top:10px;font-size:15px;font-weight:500;color:#c7ad89;letter-spacing:-.2px}
+.row{position:absolute;right:40px;bottom:6px;display:flex;align-items:flex-end}
+.row img{height:170px;margin-left:10px}
 </style></head><body>
 <div class="t">
-  <div class="ring" style="width:360px;height:360px;right:-40px;top:-60px"></div>
-  <div class="ring" style="width:480px;height:480px;right:-100px;top:-120px"></div>
+  <div class="logo"></div>
   <div class="txt">
-    <div class="bar"></div>
-    <h1><b>나혼세</b> 나 혼자 세무신고</h1>
-    <p>홈택스 화면 그대로, 순서대로 따라 해요</p>
-    <small>세금계산서 · 민원증명 · 부가세 · 종합소득세</small>
+    <h1>나혼세</h1>
+    <p>홈택스 직접 신고, 순서대로 따라 해요</p>
+    <small>개인이 공식 자료를 정리한 블로그 · nahonse.kr</small>
   </div>
-  <img class="c" src="../assets/toon/cat-hero.png" style="right:205px">
-  <img class="c" src="../assets/toon/dog-point-left.png" style="right:30px">
+  <div class="row">
+    <img src="../assets/toon/cat-hero.png">
+    <img src="../assets/toon/dog-hero.png">
+  </div>
 </div></body></html>
