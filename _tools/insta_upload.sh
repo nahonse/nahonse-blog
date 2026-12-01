@@ -85,6 +85,8 @@ case "${1:-}" in
     cap="$dir/caption.txt"
     [ -s "$cap" ] || { echo "캡션 파일이 없습니다: $cap" >&2; exit 1; }
     imgs=( $(ls "$dir" | grep -E '^[0-9]+\.png$' | sort -n) )
+    # 11장 이상 덱은 인스타용 ig-1.png~ig-10.png가 있으면 그것을 씀(API 10장 제한, 2026-12-01)
+    [ -f "$dir/ig-1.png" ] && imgs=( $(ls "$dir" | grep -E '^ig-[0-9]+\.png$' | sort -t- -k2 -n) )
     [ "${#imgs[@]}" -ge 2 ] && [ "${#imgs[@]}" -le 10 ] || { echo "이미지는 2~10장이어야 합니다 (지금 ${#imgs[@]}장)" >&2; exit 1; }
     for f in "${imgs[@]}"; do   # 사이트에 실제로 올라가 있는지 먼저 확인
       c="$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$SITE/assets/insta/$slug/$f")"

@@ -727,6 +727,9 @@ const decks = {
     ],
   },
 };
+// 인스타 API는 묶음 10장까지(2026-12-01): 긴 덱은 "<슬러그>-ig" 덱으로 골라 ig-1~10.png로 렌더, 사이트·네이버용 n.png는 그대로
+(() => { const k = "hometax-freelancer-withholding-tax", d = decks[k]; let st = 1;
+  decks[k + "-ig"] = { ...d, slides: [1, 2, 4, 5, 9, 10, 12, 15, 16, 17].map(n => d.slides[n - 1]).map(s => s.type === "step" ? { ...s, step: st++ } : s) }; })();
 const md = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g, "<b class=\"em\">$1</b>");
 const [slug, n] = decodeURIComponent(location.hash.slice(1)).split("/");
 const deck = decks[slug];
