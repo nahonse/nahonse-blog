@@ -126,11 +126,11 @@ layout: default
     function fromHash() { var b = location.hash && document.getElementById(location.hash.slice(1)); if (b && b.classList.contains("nh-q")) show(b); }
     window.addEventListener("hashchange", fromHash); fromHash();
   })();
-  // 마감 남은 날 배지(D-n): 방문자 오늘 날짜 기준, 지나면 숨김
+  // 마감 남은 날 배지(D-n): 방문자 오늘 날짜 기준, 60일 안일 때만 보임(2026-12-01 사용자), 지나면 숨김
   document.querySelectorAll(".post-card-dday").forEach(function (b) {
     var d = b.getAttribute("data-deadline").split("-"), t = new Date();
     var n = Math.round((new Date(+d[0], +d[1] - 1, +d[2]) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
-    if (n >= 0) { b.textContent = n === 0 ? "오늘 마감" : "D-" + n; b.hidden = false; }
+    if (n >= 0 && n <= 60) { b.textContent = n === 0 ? "오늘 마감" : "D-" + n; b.hidden = false; }
   });
   // 신고 기간 지남 배지: 방문자 브라우저의 오늘 날짜로 다시 판단 (빌드가 없던 날에도 맞게)
   document.querySelectorAll(".post-card-closed").forEach(function (b) {
