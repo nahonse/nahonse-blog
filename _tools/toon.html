@@ -58,6 +58,46 @@ const q = (x, y, k = 1) => `<text x="${x}" y="${y}" transform="rotate(-12 ${x} $
 const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2z" fill="#ffd34d" stroke="#1e1e1e" stroke-width="4"/>`;
 
 const decks = {
+  "hometax-freelancer-withholding-tax": {
+    picScale: 1,
+    title: "프리랜서에게 <b>3.3%</b> 떼고 끝?",
+    date: "2026.11",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-living") + prop("prop-receipts", 400, 545, 120) + pic("cat-contract", 210, 625, 350, { rot: 0 }),
+        talk: [["", "외주 디자이너에게<br>3.3% 떼고 보냈어요!"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-cafe") + pic("cat-listen", 125, 600, 330, { rot: -1 }) + pic("dog-coffee", 350, 600, 345, { rot: 0 }),
+        talk: [["이웃 사장님", "뗀 세금은 <em>다음 달 10일</em>까지<br>원천세로 신고·납부해요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-office") + pic("cat-memo", 125, 605, 325, { rot: -1 }) + pic("dog-checklist", 350, 600, 345, { rot: 1 }),
+        talk: [["", "그럼 끝이에요?"], ["이웃 사장님", "<em>간이지급명세서</em>도<br>다음 달 말일까지요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-idea", 135, 600, 330, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 340, { rot: 2 }),
+        talk: [["이웃 사장님", "홈택스에서 채우는 순서<br>따라와 봐요!", "r"]] },
+    ],
+  },
+  "hometax-vat-return-type": {
+    picScale: 1,
+    title: "부가세 신고, <b>어느 칸</b>?",
+    date: "2026.11",
+    cells: [
+      { bg: "#ede7f6",
+        scene: bgimg("bg-home-night") + prop("prop-laptop", 395, 540, 130) + pic("cat-wonder", 200, 625, 360, { rot: 0 }),
+        talk: [["", "신고 화면에<br>칸이 7개나…<br>뭘 눌러요?"]] },
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-waiting") + pic("cat-listen", 125, 600, 330, { rot: -1 }) + pic("dog-laptop-point", 345, 590, 350, { rot: 0 }),
+        talk: [["이웃 사장님", "위쪽 <em>맞춤신고 찾기</em>가<br>질문으로 골라 줘요", "r"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-office") + pic("cat-memo-kneel", 125, 605, 320, { rot: -1 }) + pic("dog-talk", 355, 600, 340, { rot: 1 }),
+        talk: [["", "기한을 놓쳤으면요?"], ["이웃 사장님", "1번 질문에 예 →<br><em>기한 후 신고</em>로 가요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-excited", 135, 600, 330, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 340, { rot: 2 }),
+        talk: [["이웃 사장님", "칸 고르는 순서<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-vat-payment-refund": {
     picScale: 1,
     title: "부가세 <b>신고</b>하면 끝?",

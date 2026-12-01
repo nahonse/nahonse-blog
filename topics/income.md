@@ -2,7 +2,7 @@
 layout: topic
 title: 종합소득세 모음
 permalink: /topics/income/
-topics: [종합소득세, 세무 일정]
+topics: [종합소득세, 세무 일정, 원천세·지급명세서]
 description: 개인사업자·프리랜서 종합소득세 중간예납과 신고 방법을 홈택스 화면으로 정리한 글 모음이에요.
 ---
 
