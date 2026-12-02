@@ -92,6 +92,27 @@
 <script src="toon-chars.js"></script>
 <script>
 const decks = {
+  "hometax-daily-worker-withholding": {
+    date: "2026.12.1 기준",
+    shot: "2026년 12월 기준 화면",
+    guide: true,
+    slides: [
+      { type: "cover", label: "원천세", title: "알바 일당 줬다면\n**원천세 신고**", badge: "🧾 홈택스 따라 하기", sub: "1장은 네컷만화로 바꿔 올림" },
+      { type: "facts", title: "일용근로자는 이런 사람", rows: [["일당·시급", "일한 날·시간으로 급여를 계산해 받는 사람"], ["3개월 미만", "같은 사장님에게 **3개월 이상 계속 고용되지 않은** 사람(건설 1년)"], ["예", "홈택스 안내: 파트타임, 아르바이트 등"]],
+        note: "같은 사장님에게 3개월 이상 계속 고용되면 일용근로자가 아니에요" },
+      { type: "calc", title: "일당 20만원(가상 예시, 하루 치)", tag: "가상의 예시", rows: [["15만원 공제 후", "50,000원"], ["× 6% → 55% 공제", "소득세 1,350원"], ["지방소득세(10원 미만 버림)", "130원"]], total: ["알바에게 보내는 돈", "198,520원"],
+        note: "소득세가 1천원 미만이면 안 떼요(일당 18만7천원 하루 치 → 0원). 여러 날 치를 모아 주면 합계로 따져요" },
+      { type: "facts", title: "챙길 일은 세 가지", rows: [["다음 달 10일", "**원천세 신고·납부**(11월분 **2026.12.10(목)**)"], ["다음 달 말일", "**일용근로소득 지급명세서**(11월분 12.31), 세금 0원이어도"], ["쓴 달 다음 달 15일", "**근로내용 확인신고**(고용노동부). 고용·산재보험 성립신고는 따로(일부 예외 빼고, 성립일부터 14일 안)"]],
+        note: "고용보험의 일용근로자는 1개월 미만 고용이라 세법(3개월)과 달라요" },
+      { type: "step", step: 1, title: "원천세 신고 메뉴", path: "세금신고 > 원천세 신고 > 일반신고 > 정기신고", img: "_captures/withholding/card-01.png", caption: "① → ② → ③ 누르고 정기신고. 기본정보 아래 **근로소득**에 체크해요" },
+      { type: "step", step: 2, title: "일용근로 줄 채우기", path: "근로소득 > 일용근로(A03)", img: "assets/images/posts/hometax-daily-worker-withholding/04-a03.png", caption: "① 인원 ② 지급액 ③ 소득세만 넣으면 ④ 납부세액이 자동", guide_pic: "dog-point-left" },
+      { type: "step", step: 3, title: "일용근로소득 지급명세서", path: "지급명세·자료·공익법인 > 일용·간이지급명세… > 직접작성 제출", img: "_captures/withholding/card-d06.png", caption: "① **일용근로소득 지급명세서** ② 지급월 ③ 상세내역 작성하기" },
+      { type: "step", step: 4, title: "근무일수·지급액 입력", path: "소득자 인적사항 및 소득 내역", img: "_captures/withholding/card-d07.png", caption: "근무월·일수·과세소득(15만원 빼기 전)·세액 → ⑦ 등록하기. 화면 숫자는 2일 치를 한 번에 준 가정의 가상 값(자동계산·등록은 안 눌러 봄)", guide_pic: "dog-checklist" },
+      { type: "facts", title: "반기 납부·가산세", rows: [["반기 납부", "직전 연도 상시 20명 이하(금융·보험업 제외), 반기 **직전 달**에 신청 → 승인되면 2027년 1월부터"], ["명세서 안 냄", "지급액의 **0.25%**(1개월 안 0.125%)"], ["반기여도", "일용근로소득 지급명세서는 **매달**"]],
+        note: "원천세를 늦게 내면 3% + 하루 0.022%(합쳐 10%까지)" },
+      { type: "end", title: "계산 예시, 반기 신청 화면은\n블로그에 있어요", text: "프로필 링크 → 나혼세(nahonse.kr)\n내 상황이 헷갈리면 국세상담센터 126", source: "출처: 소득세법 제47·59·81조의11·86·128·129·134·164조, 시행령 제20·185·186·213조,\n지방세법 제103조의13, 지방세기본법 제59조, 국세기본법 제47조의5,\n고용보험법 제15조·시행령 제7조, 고용산재보험료징수법 제5·11조, 국세청 해석례,\n홈택스 원천세·일용근로소득 지급명세서 화면(2026년 12월)\n개인이 공식 자료를 정리한 정보예요" },
+    ],
+  },
   "hometax-freelancer-withholding-tax": {
     date: "2026.11.30 기준",
     guide: true,
@@ -757,7 +778,7 @@ if (s.type === "cover") {
     ${img(s.img)}${s.img2 ? img(s.img2) : ""}${deck.guide
       ? `<div class="guide"><p class="cap">${md(s.caption)}</p><img class="guide-pic" src="${TOON}${s.guide_pic || "dog-point-left"}.png"></div>`
       : `<p class="cap">${md(s.caption)}</p>`}</div>
-    <div class="when">2026년 11월 기준 화면</div>${foot}</div>`;
+    <div class="when">${deck.shot || "2026년 11월 기준 화면"}</div>${foot}</div>`;
 } else {
   root.innerHTML = `<div class="slide end">${band("", "더 자세한 내용은")}<div class="body"><p class="big">${s.title.replace(/\n/g, "<br>")}</p>
     <p class="text">${s.text.replace(/\n/g, "<br>")}</p><p class="src">${s.source.replace(/\n/g, "<br>")}</p></div>${foot}</div>`;

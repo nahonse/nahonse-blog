@@ -58,6 +58,26 @@ const q = (x, y, k = 1) => `<text x="${x}" y="${y}" transform="rotate(-12 ${x} $
 const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2z" fill="#ffd34d" stroke="#1e1e1e" stroke-width="4"/>`;
 
 const decks = {
+  "hometax-daily-worker-withholding": {
+    picScale: 1,
+    title: "알바 일당 줬다면 <b>원천세 신고</b>",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-shop") + prop("prop-piggy", 410, 560, 110) + pic("cat-cashier", 220, 625, 350, { rot: 0 }),
+        talk: [["", "주말에 알바생 하루 쓰고<br>일당 20만원 줬어요!"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-living") + pic("cat-present", 125, 605, 325, { rot: -1 }) + pic("dog-talk", 345, 600, 345, { rot: 0 }),
+        talk: [["이웃 사장님", "하루 <em>15만원</em> 넘는 부분만<br>계산해서 소득세 1,350원", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-office") + pic("cat-point-right", 125, 605, 325, { rot: -1 }) + pic("dog-point-left", 350, 600, 345, { rot: 1 }),
+        talk: [["", "세금이 0원이면<br>안 내도 되죠?"], ["이웃 사장님", "<em>지급명세서</em>는<br>다음 달 말일까지 꼭!", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-happy", 135, 600, 330, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 340, { rot: 2 }),
+        talk: [["이웃 사장님", "원천세 신고하는 순서<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-freelancer-withholding-tax": {
     picScale: 1,
     title: "프리랜서에게 <b>3.3%</b> 떼고 끝?",

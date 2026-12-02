@@ -41,7 +41,7 @@ image: /assets/images/cards/tax-calendar-for-small-business.png
 
 | 기한 | 할 일 |
 |---|---|
-| 매달 10일 | **원천세 신고·납부**: 지난달 떼어 둔 세금을 원천징수이행상황신고서로 신고하고 내요 [1][7] → [프리랜서 3.3% 신고 방법]({% post_url 2026-12-01-hometax-freelancer-withholding-tax %}) |
+| 매달 10일 | **원천세 신고·납부**: 지난달 떼어 둔 세금을 원천징수이행상황신고서로 신고하고 내요 [1][7] → [프리랜서 3.3% 신고 방법]({% post_url 2026-12-01-hometax-freelancer-withholding-tax %}) · [알바 일당 신고 방법]({% post_url 2026-12-02-hometax-daily-worker-withholding %}) |
 | 매달 말일 | **간이지급명세서**: 지난달 프리랜서에게 준 사업소득, 강연료 같은 인적용역 기타소득 [2][8] |
 | 매달 말일 | **일용근로소득 지급명세서**: 지난달 일용직(하루 단위 알바 등)에게 준 급여 [1][8] |
 
