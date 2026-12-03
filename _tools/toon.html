@@ -58,6 +58,26 @@ const q = (x, y, k = 1) => `<text x="${x}" y="${y}" transform="rotate(-12 ${x} $
 const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2z" fill="#ffd34d" stroke="#1e1e1e" stroke-width="4"/>`;
 
 const decks = {
+  "hometax-withholding-half-year-payment": {
+    picScale: 1,
+    title: "원천세, <b>반년에 한 번</b> 내기",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-home-night") + pic("cat-calendar", 260, 610, 400, { rot: 0 }),
+        talk: [["", "프리랜서·알바 원천세<br>매달 10일마다 챙기기 바빠요"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-waiting") + pic("cat-memo", 130, 605, 315, { rot: -1 }) + pic("dog-handover", 338, 605, 395, { rot: 0 }),
+        talk: [["이웃 사장님", "직원 <em>20명 이하</em>면<br>반기별 납부를 신청할 수 있어요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-office") + pic("cat-present2", 135, 605, 370, { rot: -1 }) + pic("dog-thumbsup", 350, 605, 305, { rot: 1 }),
+        talk: [["", "언제 신청해요?"], ["이웃 사장님", "<em>12월 1~31일</em>에 신청하면<br>내년 1월부터예요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-excited", 135, 600, 330, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 340, { rot: 2 }),
+        talk: [["이웃 사장님", "신청서 채우는 법<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-daily-worker-withholding": {
     picScale: 1,
     title: "알바 일당 줬다면 <b>원천세 신고</b>",

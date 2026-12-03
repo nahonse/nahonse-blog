@@ -92,6 +92,27 @@
 <script src="toon-chars.js"></script>
 <script>
 const decks = {
+  "hometax-withholding-half-year-payment": {
+    date: "2026.12.2 기준",
+    shot: "2026년 12월 기준 화면",
+    guide: true,
+    slides: [
+      { type: "cover", label: "원천세", title: "원천세,\n**반년에 한 번** 내기", badge: "🧾 홈택스 따라 하기", sub: "1장은 네컷만화로 바꿔 올림" },
+      { type: "facts", title: "누가 신청할 수 있나요", rows: [["20명 이하", "직전 연도 **상시고용인원**(매월 말일 인원 평균)"], ["빠지는 곳", "**금융·보험업**은 신청 대상이 아니에요"], ["새 사업자", "직전 연도 대신 **신청일이 속하는 반기** 인원으로"]],
+        note: "신고서를 안 내거나 늦게 제출하는 등 불성실하면 승인이 안 될 수도 있어요" },
+      { type: "facts", title: "언제 신청하고 언제 내나요", rows: [["12.1~12.31", "신청해서 승인되면 **2027년 1월**부터 반기 납부"], ["1~6월분", "**7월 10일**까지(2027년은 7.10이 토요일 → 조문상 7.12)"], ["7~12월분", "**다음 해 1월 10일**까지"]],
+        note: "2026년 12월에 준 돈의 원천세는 2027.1.11까지 매달 내던 대로 내요" },
+      { type: "calc", title: "평균 인원 계산(가상 예시)", tag: "가상의 예시", rows: [["1~3월 말일", "2명씩 → 6명"], ["4~12월 말일", "3명씩 → 27명"], ["누계 ÷ 12", "33 ÷ 12 = 2.75"]], total: ["평균인원수(소수점 버림)", "2명"],
+        note: "12월에 신청할 때 아직 안 지난 12월 말 인원을 어떻게 적는지는 126에 확인하세요" },
+      { type: "step", step: 1, title: "반기 납부 승인 신청 메뉴", path: "증명·등록·신청·사업장현황 > 원천세 관련 신청·신고", img: "assets/images/posts/hometax-withholding-half-year-payment/01-menu.png", caption: "① → ② → ③ **원천징수세액 반기별 납부 승인 신청**" },
+      { type: "step", step: 2, title: "서식 받아서 첨부", path: "신청내용 > 첨부서류", img: "assets/images/posts/hometax-withholding-half-year-payment/04-attach.png", caption: "입력칸이 없어요. ① 서식 **내려받기** → 채워서 PDF로 → ② 파일찾기 → ③ 작성완료(신청은 안 눌러 봄)", guide_pic: "dog-point-left" },
+      { type: "step", step: 3, title: "신청서 채우기", path: "별지 제21호의2서식(가상 값)", img: "_captures/withholding/card-h03.png", caption: "① 상호·대표자·사업자번호 ② 매월 말일 인원 **누계**와 **평균**(소수점 버림). 아래 표·시작 월·서명까지", guide_pic: "dog-checklist" },
+      { type: "step", step: 4, title: "승인 뒤 반기 신고서", path: "세금신고 > 원천세 신고 > 정기신고 > 기본정보", img: "assets/images/posts/hometax-withholding-half-year-payment/05-half-locked.png", caption: "화면은 승인 전(매월) 계정이에요. 반기 신고서엔 ① 귀속연월 반기 **첫 달** ② 지급연월 **마지막 달**. ③ 승인 안 받은 계정은 매월로 고정돼 있었어요" },
+      { type: "facts", title: "반기 신고서·포기", rows: [["지급액", "**6개월 합계**를 한 장에"], ["알바 인원", "월별 순인원의 **6개월 합계**(같은 사람도 달마다 셈)"], ["포기", "매달 내려는 달의 **직전 달 말일**까지, 승인 필요 없음"]],
+        note: "반기 승인을 받아도 간이·일용 지급명세서는 매달 내요" },
+      { type: "end", title: "신청서 전체 예시,\n반기 신고서 칸 채우기는\n블로그에 있어요", text: "프로필 링크 → 나혼세(nahonse.kr)\n내 상황이 헷갈리면 국세상담센터 126", source: "출처: 소득세법 제128·164조·제164조의3, 시행령 제186조,\n시행규칙 별지 제21호·제21호의2서식, 국세청 원천징수사무처리규정,\n국세기본법 제5조, 지방세법 제103조의13,\n홈택스 반기별 납부 승인 신청·원천세 신고 화면(2026년 12월)\n개인이 공식 자료를 정리한 정보예요" },
+    ],
+  },
   "hometax-daily-worker-withholding": {
     date: "2026.12.1 기준",
     shot: "2026년 12월 기준 화면",
