@@ -490,3 +490,17 @@ body { background: $cream; }
 // ---------- 출처 접기(assets/js/post-enhance.js, 2026-11-25) ----------
 .post-content h2.src-fold { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .src-fold-btn { flex: none; font-size: 14px; font-weight: 600; color: #5b34b8; }
+
+// 자주 하는 실수 상자(2026-12-05): 글마다 <div class="mistake-box" markdown="1">로 감싼다
+.post-content .mistake-box {
+  background: #fff5f5;
+  border-left: 4px solid #c62828;
+  border-radius: 6px;
+  padding: 14px 16px 4px;
+  margin: 0 0 24px;
+  li::marker { color: #c62828; }
+  li > strong:first-child,
+  li > p:first-child > strong:first-child,
+  td:first-child { color: #c62828; font-weight: 700; }
+  table { background: #fff; }
+}
