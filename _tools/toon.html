@@ -58,6 +58,26 @@ const q = (x, y, k = 1) => `<text x="${x}" y="${y}" transform="rotate(-12 ${x} $
 const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2z" fill="#ffd34d" stroke="#1e1e1e" stroke-width="4"/>`;
 
 const decks = {
+  "hometax-vat-nondeductible-input": {
+    picScale: 1,
+    title: "부가세 <b>공제 안 되는</b> 매입",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-home-night") + prop("prop-receipts", 400, 545, 115) + pic("cat-receipt", 215, 625, 350, { rot: 0 }),
+        talk: [["", "세금계산서 받은 건<br>부가세 다 돌려받죠?"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-waiting") + pic("cat-phone", 88, 605, 300, { rot: -1 }) + pic("dog-board", 335, 612, 505, { rot: 0 }),
+        talk: [["이웃 사장님", "거래처 선물, 일반 승용차 비용은<br><em>공제가 안 돼요</em>", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-office") + pic("cat-laptop", 140, 605, 355, { rot: -1 }) + pic("dog-laptop-point", 352, 608, 328, { rot: 1 }),
+        talk: [["", "그럼 어떻게 빼요?"], ["이웃 사장님", "매입란엔 <em>다 넣고</em><br>명세서로 따로 빼요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-cheer", 135, 600, 330, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 340, { rot: 2 }),
+        talk: [["이웃 사장님", "명세서 채우는 순서<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-withholding-half-year-payment": {
     picScale: 1,
     title: "원천세, <b>반년에 한 번</b> 내기",
