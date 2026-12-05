@@ -504,3 +504,6 @@ body { background: $cream; }
   td:first-child { color: #c62828; font-weight: 700; }
   table { background: #fff; }
 }
+
+// 홈택스 흐름도(_tools/flow.html → assets/images/flow/*.png), 갈림길·단계가 많은 글에만
+.post-content img.flow-chart { display: block; width: 100%; max-width: 640px; height: auto; margin: 0.8em auto 1.6em; border-radius: 14px; }
