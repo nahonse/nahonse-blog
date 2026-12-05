@@ -20,6 +20,7 @@
   .card p { font-size:24px; line-height:1.45; margin-top:8px; }
   .card p.red { color:var(--red); font-weight:700; }
   .join { height:40px; margin:0 auto; width:4px; background:var(--purple); }
+  .join.left { margin-left:153px; }
   .path { background:var(--purple); color:#fff; border-radius:18px; padding:20px 24px; font-size:27px; font-weight:700; line-height:1.4; }
   .path small { display:block; color:var(--gold); font-size:23px; font-weight:700; margin-bottom:4px; }
   .path small.after { margin:8px 0 0; color:#e6dcc9; font-size:22px; font-weight:600; }
@@ -57,6 +58,30 @@ const FLOWS = {
       ["수정신고: 더 낼 세금은 제출한 날 바로 내는 게 좋아요", "납부지연 가산세는 낸 날 전날까지 붙어요 · 경정청구는 세무서 확인 뒤 환급", "red"]
     ],
     foot: "세무조사·해명 통지를 받은 뒤 낸 신고는 감면 제외 · 가산세율은 일반적인 경우<br>2026.11.9 화면 기준 · 출처: 국세기본법 제45조·제45조의2·제45조의3·제47조의4·제48조"
+  },
+  // 근거: _posts/2026-12-01-hometax-freelancer-withholding-tax.md 한눈에 보기·언제까지·원천세 순서 1~7·실수
+  "hometax-freelancer-withholding-tax": {
+    label: "프리랜서에게 3.3% 떼고 줬다면",
+    title: "세 가지를 따로 해요, 홈택스 원천세 신고 순서",
+    q: "3.3% = 소득세 3% + 지방소득세 0.3% → 세 가지 모두 해요",
+    branches: [
+      { cond: "다음 달 10일까지", name: "원천세 신고·납부", main: 1,
+        facts: ["뗀 소득세 3%", "홈택스 세금신고 > 원천세 신고"] },
+      { cond: "다음 달 10일까지", name: "지방소득세",
+        facts: ["뗀 0.3%", "납세지 지방자치단체에 따로 내요 (홈택스 원천세 신고서엔 소득세만)"] },
+      { cond: "다음 달 말일까지", name: "간이지급명세서",
+        facts: ["지급명세·자료·공익법인 메뉴", ["red", "반기납부여도 사업소득분은 매달 내요"]] }
+    ],
+    path: ["원천세 신고 메뉴 (2026년 11월 화면)", "세금신고 > 원천세 신고 > 일반신고", "아래는 왼쪽 '원천세 신고' 순서예요 (지방소득세·간이지급명세서는 따로)"], join: "left",
+    steps: [
+      ["신고 종류에서 [정기신고]", "'2026년11월 지급분을 신고하는 작성화면' 알림"],
+      ["기본정보: 지급연월·귀속연월 확인", "원천신고구분은 반기별 승인이 없으면 '매월' · 사업자번호 옆 [확인]"],
+      ["소득종류에서 사업소득 체크", "[저장 후 다음이동]"],
+      ["사업소득 A25(매월징수) 줄에 인원·총지급액·소득세", "지방소득세 칸은 없어요 · 총합계(A99)에 자동 반영 → [저장 후 다음이동]"],
+      ["납부할 세액 확인 → [작성완료]", "동의 체크 → [신고서 제출하기] (여기서 제출)"],
+      ["신고만 하고 안 내면 납부지연가산세", "다음 달 10일까지 납부도 같이 해요", "red"]
+    ],
+    foot: "2026년 지급분 기준(11월 지급분 예시, 2026년 11월 화면) · 반기납부 승인 사업자는 원천세·지방소득세 기한이 달라요<br>출처: 소득세법 제128조·제129조·제164조의3, 지방세법 제103조의13, 국세기본법 제47조의5"
   }
 };
 const key = location.hash.slice(1), F = FLOWS[key], esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -66,7 +91,7 @@ document.getElementById("root").innerHTML = !F ? "흐름도 없음" : `
   <div class="q">${esc(F.q)}</div>
   <div class="branches">${F.branches.map(b => `<div class="br"><div class="stem"></div><div class="cond">${esc(b.cond)}</div>
     <div class="card${b.main ? " main" : ""}"><h2>${esc(b.name)}</h2>${b.facts.map(fact).join("")}</div></div>`).join("")}</div>
-  <div class="join"></div>
+  <div class="join${F.join ? " " + F.join : ""}"></div>
   <div class="path"><small>${esc(F.path[0])}</small>${esc(F.path[1])}${F.path[2] ? `<small class="after">${esc(F.path[2])}</small>` : ""}</div>
   <div class="steps">${F.steps.map((s, i) => `${i ? '<div class="arrow"></div>' : '<div class="arrow"></div>'}<div class="step${s[2] ? " " + s[2] : ""}"><div class="num">${i + 1}</div><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></div>`).join("")}</div>
   <div class="foot">${esc(F.foot).replace("&lt;br&gt;", "<br>")}<br>세무사가 아닌 개인이 공식 자료를 정리한 정보 · nahonse.kr</div>`;
