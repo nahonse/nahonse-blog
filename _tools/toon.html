@@ -58,6 +58,26 @@ const q = (x, y, k = 1) => `<text x="${x}" y="${y}" transform="rotate(-12 ${x} $
 const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2z" fill="#ffd34d" stroke="#1e1e1e" stroke-width="4"/>`;
 
 const decks = {
+  "hometax-vat-final-return": {
+    picScale: 1,
+    title: "부가세 <b>확정신고서</b> 채우기",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-living") + prop("prop-calendar", 410, 520, 105) + pic("cat-papers", 190, 625, 350, { rot: 0 }),
+        talk: [["", "1월 25일까지 부가세 신고…<br>신고서 칸이 너무 많아요"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-shop") + pic("cat-listen", 120, 605, 320, { rot: -1 }) + pic("dog-checklist", 340, 608, 350, { rot: 0 }),
+        talk: [["이웃 사장님", "<em>매출 → 매입 → 공제</em><br>순서로 채우면 돼요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-cafe") + pic("cat-contract", 135, 605, 340, { rot: -1 }) + pic("dog-talk", 352, 608, 330, { rot: 1 }),
+        talk: [["", "카드 매출은 공급가액으로 넣어요?"], ["이웃 사장님", "<em>결제 금액 그대로</em> 넣으면<br>알아서 나눠져요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-happy", 135, 600, 330, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 340, { rot: 2 }),
+        talk: [["이웃 사장님", "칸마다 채우는 순서<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-vat-nondeductible-input": {
     picScale: 1,
     title: "부가세 <b>공제 안 되는</b> 매입",
