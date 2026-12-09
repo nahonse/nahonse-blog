@@ -32,6 +32,24 @@
   .step.red b { color:var(--red); }
   .arrow { width:0; height:0; margin:6px auto; border-left:16px solid transparent; border-right:16px solid transparent; border-top:18px solid var(--purple); }
   .foot { margin-top:28px; font-size:22px; color:var(--sub); text-align:center; line-height:1.5; }
+  /* lanes 형식: 왼쪽 "사장님" 기둥 ↔ 오른쪽 기관 상자, 번호 화살표가 순서(누가 어디에 무엇을) */
+  .lanes { display:grid; grid-template-columns:200px 1fr 330px; column-gap:0; row-gap:26px; margin-top:6px; }
+  .me { grid-column:1; background:var(--purple); color:var(--gold); border-radius:24px; display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:800; writing-mode:horizontal-tb; text-align:center; line-height:1.3; }
+  .org { grid-column:3; background:#fff; border:3px solid var(--purple); border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px 18px; }
+  .org.gold { border-color:var(--gold); }
+  .org b { font-size:31px; color:var(--purple); line-height:1.3; }
+  .org span { font-size:22px; color:var(--sub); margin-top:8px; line-height:1.4; }
+  .mv { grid-column:2; padding:0; display:flex; flex-direction:column; justify-content:center; min-height:150px; }
+  .mv .t { display:flex; align-items:center; gap:12px; font-size:29px; font-weight:800; padding-left:22px; }
+  .mv .t i { font-style:normal; flex:0 0 44px; height:44px; border-radius:50%; background:var(--gold); color:var(--purple); display:flex; align-items:center; justify-content:center; font-size:24px; }
+  .mv .line { position:relative; height:6px; background:var(--purple); margin:12px 0 10px; }
+  .mv .line::after { content:""; position:absolute; top:-12px; border-top:15px solid transparent; border-bottom:15px solid transparent; }
+  .mv.r .line { margin-right:14px; } .mv.r .line::after { right:-14px; border-left:22px solid var(--purple); }
+  .mv.l .line { margin-left:14px; } .mv.l .line::after { left:-14px; border-right:22px solid var(--purple); }
+  .mv .d { font-size:22px; color:var(--sub); padding-left:22px; line-height:1.4; }
+  .mv .d.red { color:var(--red); font-weight:700; }
+  .lanes-path { margin-top:28px; background:var(--purple); color:#fff; border-radius:18px; padding:18px 24px; font-size:25px; font-weight:700; line-height:1.4; }
+  .lanes-path small { display:block; color:var(--gold); font-size:22px; margin-bottom:4px; }
 </style></head><body><div id="root"></div>
 <script>
 const FLOWS = {
@@ -57,7 +75,7 @@ const FLOWS = {
       ["[신고서 미리보기] → [이대로 신고하기]", "동의 체크 → [신고서 제출하기]는 바로 접수"],
       ["수정신고: 더 낼 세금은 제출한 날 바로 내는 게 좋아요", "납부지연 가산세는 낸 날 전날까지 붙어요 · 경정청구는 세무서 확인 뒤 환급", "red"]
     ],
-    foot: "세무조사·해명 통지를 받은 뒤 낸 신고는 감면 제외 · 가산세율은 일반적인 경우<br>2026.11.9 화면 기준 · 출처: 국세기본법 제45조·제45조의2·제45조의3·제47조의4·제48조"
+    foot: "세무조사가 시작된 걸 알고 낸 신고(수정신고는 해명 통지 뒤도) 감면 제외 · 가산세율은 일반적인 경우<br>2026.11.9 화면 기준 · 출처: 국세기본법 제45조·제45조의2·제45조의3·제47조의4·제48조"
   },
   // 근거: _posts/2026-12-01-hometax-freelancer-withholding-tax.md 한눈에 보기·언제까지·원천세 순서 1~7·실수
   "hometax-freelancer-withholding-tax": {
@@ -132,6 +150,22 @@ const FLOWS = {
     foot: "2026년 2기 확정신고는 2027년 1월 25일까지 · 2026.12.4 화면 기준(가상 금액, 제출 안 함)<br>출처: 부가가치세법 제39조 ①, 시행규칙 별지 제21·22호서식, 개별소비세법 제1조 ② 3호"
   },
   // 근거: _posts/2026-11-13-hometax-card-receipt-statement.md 한눈에 보기·왜 내나요·여는 곳·직접 입력·엑셀
+  // 근거: _drafts/hometax-vat-final-return.md 0단계~마지막, _posts/2026-11-29-hometax-vat-payment-refund.md 납부 메뉴
+  "hometax-vat-final-return": {
+    label: "2026년 2기 부가세 확정신고",
+    title: "신고 흐름 한눈에 보기",
+    me: "사장님<br>(일반과세자)",
+    orgs: [[1, 4, "홈택스 부가세 신고서", "세금신고 > 부가가치세 신고"], [5, 5, "홈택스 납부", "납부·고지·환급 > 납부할 세액 조회/납부", "gold"]],
+    // moves: [방향 r(사장님→기관)/l(기관→사장님), 제목, 설명(<br> 가능), 빨간 설명]
+    moves: [
+      ["r", "기본정보 저장", "2026년 2기 확정 · 정기신고 확인"],
+      ["r", "칸 채우기", "① 매출 → ② 매입 → ③ 공제<br>칸마다 [입력/수정]"],
+      ["l", "납부할 세액 확인", "맨 위에 자동 계산", "카드 발행공제는 대상 사업자만, [예]를 눌러야 들어가요"],
+      ["r", "신고서 제출", "[이대로 신고하기] · 2027년 1월 25일(월)까지"],
+      ["r", "세금 납부", "", "신고와 따로 · 2027년 1월 25일(월)까지"]
+    ],
+    foot: "2026년 12월 화면 기준(가상 금액, 제출 안 함) · 출처: 부가가치세법 제46·49조, 국세청 홈택스"
+  },
   "hometax-card-receipt-statement": {
     label: "카드·현금영수증 매입세액 공제",
     title: "신용카드매출전표등 수령명세서, 직접 입력할까 엑셀로 올릴까",
@@ -206,7 +240,12 @@ const FLOWS = {
 };
 const key = location.hash.slice(1), F = FLOWS[key], esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const fact = f => Array.isArray(f) ? `<p class="${f[0]}">${esc(f[1])}</p>` : `<p>${esc(f)}</p>`;
-document.getElementById("root").innerHTML = !F ? "흐름도 없음" : `
+const lanes = F => `<span class="label">${esc(F.label)}</span><h1>${esc(F.title)}</h1>
+  <div class="lanes"><div class="me" style="grid-row:1/${F.moves.length + 1}">${esc(F.me).replace("&lt;br&gt;", "<br>")}</div>
+  ${F.orgs.map(o => `<div class="org${o[4] ? " " + o[4] : ""}" style="grid-row:${o[0]}/${o[1] + 1}"><b>${esc(o[2])}</b><span>${esc(o[3])}</span></div>`).join("")}
+  ${F.moves.map((m, i) => `<div class="mv ${m[0]}" style="grid-row:${i + 1}"><div class="t"><i>${i + 1}</i>${esc(m[1])}</div><div class="line"></div>${m[2] ? `<div class="d">${esc(m[2]).split("&lt;br&gt;").join("<br>")}</div>` : ""}${m[3] ? `<div class="d red">${esc(m[3])}</div>` : ""}</div>`).join("")}</div>
+  <div class="foot">${esc(F.foot)}<br>세무사가 아닌 개인이 공식 자료를 정리한 정보 · nahonse.kr</div>`;
+document.getElementById("root").innerHTML = !F ? "흐름도 없음" : F.moves ? lanes(F) : `
   <span class="label">${esc(F.label)}</span><h1>${esc(F.title)}</h1>
   <div class="q">${esc(F.q)}</div>
   <div class="branches">${F.branches.map(b => `<div class="br"><div class="stem"></div><div class="cond">${esc(b.cond)}</div>
