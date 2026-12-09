@@ -58,6 +58,26 @@ const q = (x, y, k = 1) => `<text x="${x}" y="${y}" transform="rotate(-12 ${x} $
 const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2z" fill="#ffd34d" stroke="#1e1e1e" stroke-width="4"/>`;
 
 const decks = {
+  "hometax-vat-depreciable-assets": {
+    picScale: 1,
+    title: "장비 샀다면 <b>취득명세서</b>",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-shop") + pic("cat-laptop-worry", 230, 625, 360, { rot: 0 }),
+        talk: [["", "개업하면서 노트북·책상 샀는데<br>부가세 신고 때 뭘 더 내요?"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-cafe") + pic("cat-memo-kneel", 120, 605, 300, { rot: -1 }) + pic("dog-reach", 340, 608, 350, { rot: 0 }),
+        talk: [["이웃 사장님", "<em>감가상각자산 취득명세서</em>에<br>장비 몫을 나눠 적어요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-waiting") + pic("cat-present", 135, 605, 350, { rot: -1 }) + pic("dog-coffee", 350, 608, 330, { rot: 1 }),
+        talk: [["", "매입을 또 더해요?"], ["이웃 사장님", "아니요, 이미 넣은 매입에서<br><em>장비 몫만</em> 옮겨요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-hero", 135, 600, 330, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 340, { rot: 2 }),
+        talk: [["이웃 사장님", "부속명세서 작성<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-vat-final-return": {
     picScale: 1,
     title: "부가세 <b>확정신고서</b> 채우기",
