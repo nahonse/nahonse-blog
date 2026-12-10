@@ -58,6 +58,27 @@ const q = (x, y, k = 1) => `<text x="${x}" y="${y}" transform="rotate(-12 ${x} $
 const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2z" fill="#ffd34d" stroke="#1e1e1e" stroke-width="4"/>`;
 
 const decks = {
+  // 12/10 사용자: 칸마다 고양이·강아지 보이는 키를 같게 — h = 목표 키 × max(1, 그림 가로세로비/0.75)(넓은 그림은 상자 안에서 줄어 보임)
+  "hometax-vat-deemed-input": {
+    picScale: 1,
+    title: "음식점 재료값 <b>의제매입</b> 공제",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-shop") + prop("prop-receipts", 405, 545, 110) + pic("cat-cashier", 215, 625, 362, { rot: 0 }),
+        talk: [["", "채소·고기 산 영수증엔<br>부가세가 없던데, 공제는 못 받죠?"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-cafe") + pic("cat-memo", 120, 605, 330, { rot: -1 }) + pic("dog-handover", 340, 605, 370, { rot: 0 }),
+        talk: [["이웃 사장님", "일반과세 음식점은 <em>의제매입세액공제</em>로<br>재료값 일부를 공제받아요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-office") + pic("cat-present2", 160, 605, 410, { rot: -1 }) + pic("dog-rub", 378, 605, 312, { rot: 1 }),
+        talk: [["", "산 만큼 다 공제되죠?"], ["이웃 사장님", "<em>과세표준 × 한도율</em>까지만<br>공제 계산에 들어가요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-excited", 135, 600, 330, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 318, { rot: 2 }),
+        talk: [["이웃 사장님", "공제신고서 채우는 법<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-vat-depreciable-assets": {
     picScale: 1,
     title: "장비 샀다면 <b>취득명세서</b>",
