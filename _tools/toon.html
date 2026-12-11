@@ -59,6 +59,26 @@ const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})
 
 const decks = {
   // 12/10 사용자: 칸마다 고양이·강아지 보이는 키를 같게 — h = 목표 키 × max(1, 그림 가로세로비/0.75)(넓은 그림은 상자 안에서 줄어 보임)
+  "hometax-vat-card-issuance": {
+    picScale: 1,
+    title: "카드·현금영수증 매출 <b>발행금액 집계표</b>",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-living") + prop("prop-receipts", 400, 545, 110) + pic("cat-receipt", 215, 625, 372, { rot: 0 }),
+        talk: [["", "카드·현금영수증으로 받은 매출,<br>신고서엔 어떻게 모아 적죠?"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-office") + pic("cat-listen", 120, 605, 340, { rot: -1 }) + pic("dog-checklist", 345, 605, 325, { rot: 0 }),
+        talk: [["이웃 사장님", "<em>발행금액 집계표</em>에 모아요.<br>홈택스 조회 자료도 불러와요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-cafe") + pic("cat-idea", 150, 605, 390, { rot: -1 }) + pic("dog-talk", 372, 605, 344, { rot: 1 }),
+        talk: [["", "카드 금액에서<br>부가세는 빼고 적죠?"], ["이웃 사장님", "과세매출분엔 <em>부가세 포함</em><br>결제 금액 그대로예요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-cheer", 135, 600, 374, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 339, { rot: 2 }),
+        talk: [["이웃 사장님", "조회부터 집계까지<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-vat-deemed-input": {
     picScale: 1,
     title: "음식점 재료값 <b>의제매입</b> 공제",
