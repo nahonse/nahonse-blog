@@ -1,0 +1,145 @@
+---
+layout: page
+title: 공통매입세액 안분 예상 계산기
+permalink: /calculators/common-input-tax/
+description: 과세·면세 사업을 함께 하는 사업자가 어느 쪽에 쓴 건지 나눌 수 없는 매입세액 중 공제받지 못하는 금액을 예상해 보는 계산기예요. 입력값은 저장되지 않아요.
+---
+{%- comment -%}
+  공통매입세액 안분 예상 계산기. 브라우저 안에서만 계산한다(서버 전송·저장 없음, 외부 스크립트 없음).
+  기준 금액은 아래 RULES 한 곳에만 둔다. 주소 끝에 ?test 를 붙이면 TESTS(입력 → 기대값)를 돌려 통과·실패를 화면에 보인다.
+{%- endcomment -%}
+<div class="calc">
+  <p class="calc-lead">과세 사업과 면세 사업을 함께 하는 일반과세자가, <b>어느 쪽에 쓴 건지 나눌 수 없는 매입세액(공통매입세액)</b> 중 공제받지 못하는 금액을 대략 계산해 보는 <b>참고용</b> 계산기예요. 실제 신고 세액과 다를 수 있어요. 입력값은 저장되지 않고, 이 화면 안에서만 계산해요.</p>
+  <p class="calc-warn"><b>2026년 과세기간 기준</b>(2026.4.1. 시행 부가가치세법 시행령 제81조)이에요.</p>
+  <p class="calc-note">금액은 모두 <b>한 과세기간(6개월)</b> 합계로 넣어요. 2026년 2기 확정신고라면 2026년 7월~12월이에요. 과세 사업에만, 면세 사업에만 쓴 게 분명한 매입은 여기에 넣지 않아요.</p>
+  <p class="calc-note">계산 방법과 홈택스 입력 칸은 <a href="{% post_url 2026-12-14-hometax-vat-common-input-tax %}">공통매입세액 안분 계산 글</a>에 정리했어요.</p>
+
+  <label class="calc-field"><span>공통매입세액 <small>과세·면세 사업에 함께 써서 나눌 수 없는 매입의 세금계산서 세액 합계(공급가액 아님)</small></span>
+    <input inputmode="numeric" id="f-common" placeholder="0"><em>원</em></label>
+  <label class="calc-field"><span>과세 공급가액 <small>같은 기간, 그 공통매입과 관련된 사업에서 부가세가 붙는 매출의 공급가액 합계(영세율 포함, 부가세 빼고)</small></span>
+    <input inputmode="numeric" id="f-taxable" placeholder="0"><em>원</em></label>
+  <label class="calc-field"><span>면세 공급가액 <small>같은 기간 면세 매출(면세 수입금액)과 부가세가 과세되지 않는 사업(비과세)의 수입금액 합계. 면세 사업과 관련해 받은 국고보조금 등도 더해요</small></span>
+    <input inputmode="numeric" id="f-exempt" placeholder="0"><em>원</em></label>
+  <label class="calc-field"><span>예정신고 때 이미 불공제한 금액 <small>예정신고를 하면서 공통매입세액을 나눠 불공제했다면 그 금액. 예정고지만 받았다면 비워 두세요</small></span>
+    <input inputmode="numeric" id="f-prev" placeholder="0"><em>원</em></label>
+
+  <div class="calc-result" aria-live="polite">
+    <p class="calc-total"><span id="calc-label">공제받지 못하는 매입세액(예상)</span><b id="calc-total">0원</b></p>
+    <table class="calc-steps"><tbody id="calc-steps"></tbody></table>
+    <p class="calc-msg" id="calc-msg" hidden></p>
+  </div>
+
+  <div class="calc-info">
+    <p class="calc-info-title">이 계산기에 빠져 있는 것</p>
+    <ul>
+      <li>과세·면세 중 한쪽 매출이 그 과세기간에 없는 경우: 매입가액·예정공급가액·예정사용면적 비율 순서로 나눠요(건물은 사용면적 비율이 먼저일 수 있어요) (시행령 제81조④). 이 계산기는 계산하지 않아요</li>
+      <li>건물·구축물을 사용면적으로 나누는 경우와 그 정산 (시행령 제81조④⑤, 제82조)</li>
+      <li>감가상각자산을 산 뒤 면세 비율이 5% 이상 바뀌어 다시 계산하는 경우 (법 제41조, 시행령 제83조)</li>
+      <li>공통으로 쓰던 재화를 그 과세기간에 팔아서 공급가액을 따로 계산한 경우 (시행령 제63조, 시행규칙 제54조③)</li>
+      <li>원래 공제되지 않는 매입(기업업무추진비, 비영업용 승용차 등)은 나누기 전에 따로 빼요 (법 제39조①)</li>
+    </ul>
+    <p class="calc-info-title">계산 방법과 근거</p>
+    <ul>
+      <li>불공제 매입세액 = 공통매입세액 × 면세공급가액 ÷ 총공급가액 (부가가치세법 제40조, 시행령 제81조①)</li>
+      <li>총공급가액 = 공통매입세액과 관련된 과세 공급가액 + 면세공급가액 (시행규칙 제54조②). 면세공급가액에는 면세 사업과 관련해 받았지만 과세표준에 들어가지 않는 국고보조금·공공보조금 등도 들어가요 (시행령 제81조①)</li>
+      <li>전액 공제(나누지 않음): 면세공급가액 비율이 5% 미만이고 공통매입세액이 500만원 미만인 경우, 또는 공통매입세액이 5만원 미만인 경우 (시행령 제81조②1·2호)</li>
+      <li>예정신고 때는 3개월 비율로 나누고, 확정신고 때 6개월 전체 비율로 다시 계산해 정산해요 (시행령 제81조① 단서, 국세청 부가가치세 집행기준 40-82-1). 이 계산기는 6개월 전체로 계산한 불공제액에서 예정신고 때 불공제한 금액을 빼서 보여 줘요</li>
+      <li>끝수: 법령에 정한 규칙이 없어, 홈택스 안분계산 화면(2026년 12월 확인)처럼 원 미만을 버렸어요</li>
+    </ul>
+    <p class="calc-info-foot">법령 확인일 2026-12-13. 세무사가 아닌 개인이 공식 자료를 정리해 만든 계산기예요. 개별 상황은 국세상담센터(<b>126</b>)에 문의하세요.</p>
+  </div>
+  <div id="calc-test" hidden></div>
+</div>
+
+<script>
+(function () {
+  // ===== 기준 금액 (2026.4.1. 시행 시행령 제81조②). 여기만 고친다 =====
+  var RULES = {
+    SMALL_RATE_PCT: 5,        // 면세공급가액 비율 5% 미만이면 전액 공제 (제81조②1호 본문)
+    SMALL_RATE_CAP: 5000000,  // 다만 공통매입세액 500만원 이상이면 위 예외 안 됨 (제81조②1호 단서)
+    TINY: 50000               // 공통매입세액 5만원 미만이면 전액 공제 (제81조②2호)
+  };
+  // ===================================================
+
+  // i = {common, taxable, exempt, prev}. 대상이 아니면 out 사유를 돌려준다
+  function calc(i) {
+    if (!i.common) return { rows: [], total: 0 - i.prev };
+    if (!i.taxable || !i.exempt)
+      return { out: "과세·면세 중 한쪽 매출이 0원이면 공급가액 비율로 나눌 수 없어요. 매입가액·예정공급가액·예정사용면적 비율 순서로 나누는데(건물은 사용면적 비율이 먼저일 수 있어요, 시행령 제81조④), 이 계산기 범위 밖이에요. 126에서 확인하세요." };
+    var total = i.taxable + i.exempt;
+    var small = i.exempt * 100 < total * RULES.SMALL_RATE_PCT;   // 정수 비교로 5% 경계 오차 방지
+    var pct = Math.floor(i.exempt * 10000 / total) / 100;          // 표시용(소수 둘째 자리 버림)
+    var why = i.common < RULES.TINY ? "공통매입세액 5만원 미만 → 전액 공제(시행령 제81조②2호)"
+            : small && i.common < RULES.SMALL_RATE_CAP ? "면세 비율 5% 미만이고 공통매입세액 500만원 미만 → 전액 공제(시행령 제81조②1호)" : "";
+    // 원 미만 버림. 큰 금액 곱셈 오차를 피하려고 BigInt
+    var non = why ? 0 : Number(BigInt(i.common) * BigInt(i.exempt) / BigInt(total));
+    var rows = [["총공급가액 (과세 + 면세)", total], ["면세 비율", pct + "%"], ["공통매입세액", i.common],
+                ["불공제 (6개월 전체)", non, 1], ["공제되는 공통매입세액", i.common - non]];
+    if (i.prev) rows.push(["예정신고 때 이미 불공제", -i.prev]);
+    return { rows: rows, total: non - i.prev, why: why };
+  }
+
+  // ===== 검산 예시 (입력 → 기대 금액). 주소 끝 ?test =====
+  var TESTS = [
+    ["기본: 200만원 × 4천만/1억", { common: 2000000, taxable: 60000000, exempt: 40000000, prev: 0 }, 800000],
+    ["원 미만 버림(홈택스 화면 466,666)", { common: 2000000, taxable: 23000000, exempt: 7000000, prev: 0 }, 466666],
+    ["경계: 면세 비율 4.999999% → 전액 공제", { common: 1000000, taxable: 95000001, exempt: 4999999, prev: 0 }, 0],
+    ["경계: 면세 비율 5% 정확히 → 나눔", { common: 1000000, taxable: 95000000, exempt: 5000000, prev: 0 }, 50000],
+    ["경계: 비율 4%, 공통 4,999,999원 → 전액 공제", { common: 4999999, taxable: 96000000, exempt: 4000000, prev: 0 }, 0],
+    ["경계: 비율 4%, 공통 500만원 → 나눔", { common: 5000000, taxable: 96000000, exempt: 4000000, prev: 0 }, 200000],
+    ["경계: 공통 49,999원 → 전액 공제", { common: 49999, taxable: 60000000, exempt: 40000000, prev: 0 }, 0],
+    ["경계: 공통 5만원 → 나눔", { common: 50000, taxable: 60000000, exempt: 40000000, prev: 0 }, 20000],
+    ["정산: 예정 때 30만원 불공제 → 50만원 더", { common: 2000000, taxable: 60000000, exempt: 40000000, prev: 300000 }, 500000],
+    ["정산: 예정 때 90만원 불공제 → 10만원 덜", { common: 2000000, taxable: 60000000, exempt: 40000000, prev: 900000 }, -100000],
+    ["정산: 6개월 전체로는 전액 공제(4%·200만원), 예정 때 30만원 불공제 → 30만원 다시 공제", { common: 2000000, taxable: 96000000, exempt: 4000000, prev: 300000 }, -300000],
+    ["국세청 집행기준 40-82-1 사례 2024년 1기(공제 1,200천원)", { common: 2000000, taxable: 120000000, exempt: 80000000, prev: 0 }, 800000],
+    ["큰 금액 곱셈", { common: 900000000, taxable: 70000000000, exempt: 30000000000, prev: 0 }, 270000000],
+    ["0원", { common: 0, taxable: 0, exempt: 0, prev: 0 }, 0],
+    ["면세 매출 0원 → 범위 밖", { common: 1000000, taxable: 50000000, exempt: 0, prev: 0 }, "out"],
+    ["과세 매출 0원 → 범위 밖", { common: 1000000, taxable: 0, exempt: 50000000, prev: 0 }, "out"]
+  ];
+  // ===================================================
+
+  var won = function (n) { return typeof n === "string" ? n : (n < 0 ? "−" : "") + Math.abs(n).toLocaleString("ko-KR") + "원"; };
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (el) { return +(el.value.replace(/[^0-9]/g, "") || 0); };
+
+  function render() {
+    var prev = num($("f-prev"));
+    var r = calc({ common: num($("f-common")), taxable: num($("f-taxable")), exempt: num($("f-exempt")), prev: prev });
+    var msg = $("calc-msg");
+    if (r.out) {
+      $("calc-label").textContent = "계산할 수 없어요"; $("calc-total").textContent = "–"; $("calc-steps").innerHTML = "";
+      msg.hidden = false; msg.textContent = r.out; return;
+    }
+    $("calc-label").textContent = !prev ? "공제받지 못하는 매입세액(예상)"
+      : r.total >= 0 ? "확정신고 때 더 불공제할 금액(예상)" : "확정신고 때 다시 공제받을 금액(예상)";
+    $("calc-total").textContent = won(Math.abs(r.total));
+    $("calc-steps").innerHTML = r.rows.map(function (x) {
+      return "<tr" + (x[2] ? " class=\"sub\"" : "") + "><th>" + x[0] + "</th><td>" + won(x[1]) + "</td></tr>";
+    }).join("");
+    var notes = [];
+    if (r.why) notes.push(r.why);
+    if (prev > num($("f-common"))) notes.push("예정신고 때 불공제한 금액이 공통매입세액보다 커요. 넣은 금액을 다시 확인하세요.");
+    if (prev) notes.push("예정신고분 정산을 홈택스 어느 칸에 넣는지는 확인하지 못했어요. 126에 확인하세요.");
+    msg.hidden = !notes.length; msg.textContent = notes.join(" ");
+  }
+
+  document.querySelectorAll(".calc input").forEach(function (el) {
+    el.addEventListener("input", function () {
+      var n = el.value.replace(/[^0-9]/g, ""); el.value = n ? (+n).toLocaleString("ko-KR") : "";
+      render();
+    });
+  });
+  render();
+
+  if (/[?&]test\b/.test(location.search)) {
+    var box = $("calc-test"), fails = 0;
+    box.hidden = false;
+    box.innerHTML = "<p class=\"calc-info-title\">검산</p>" + TESTS.map(function (t) {
+      var r = calc(t[1]), got = r.out ? "out" : r.total, ok = got === t[2]; if (!ok) fails++;
+      return "<div class=\"" + (ok ? "pass" : "fail") + "\">" + (ok ? "통과" : "실패") + " · " + t[0] + " · 기대 " + t[2] + " / 계산 " + got + "</div>";
+    }).join("") + "<p id=\"calc-test-summary\">" + (fails ? "TEST FAIL " + fails : "TEST PASS " + TESTS.length) + "</p>";
+  }
+})();
+</script>

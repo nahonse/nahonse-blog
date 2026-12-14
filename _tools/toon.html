@@ -59,6 +59,26 @@ const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})
 
 const decks = {
   // 12/10 사용자: 칸마다 고양이·강아지 보이는 키를 같게 — h = 목표 키 × max(1, 그림 가로세로비/0.75)(넓은 그림은 상자 안에서 줄어 보임)
+  "hometax-vat-common-input-tax": {
+    picScale: 1,
+    title: "과세·면세 같이 하면 <b>공통매입세액</b> 나누기",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-shop") + pic("cat-papers", 225, 625, 391, { rot: 0 }),
+        talk: [["", "채소는 면세, 과자는 과세…<br>가게 월세 부가세는 다 공제되죠?"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-office") + pic("cat-memo-kneel", 125, 605, 330, { rot: -1 }) + pic("dog-reach", 362, 605, 346, { rot: 0 }),
+        talk: [["이웃 사장님", "양쪽에 같이 쓴 매입은<br><em>면세 매출 비율만큼</em> 공제가 안 돼요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-home-night") + pic("cat-present", 140, 605, 340, { rot: -1 }) + pic("dog-thumbsup", 362, 605, 316, { rot: 1 }),
+        talk: [["", "면세 매출이 아주 적으면요?"], ["이웃 사장님", "면세 <em>5% 미만</em>이고<br>공통매입세액 500만원 미만이면<br>나누지 않고 전액 공제예요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-happy", 135, 600, 330, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 339, { rot: 2 }),
+        talk: [["이웃 사장님", "계산기랑 홈택스 칸까지<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-vat-card-issuance": {
     picScale: 1,
     title: "카드·현금영수증 매출 <b>발행금액 집계표</b>",
