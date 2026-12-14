@@ -36,8 +36,18 @@ description: 개인사업자 부가가치세를 1년 흐름대로, 신고 전 �
 
 ## 신고서를 채울 때
 
-- 카드·현금영수증 매입은 [신용카드매출전표등 수령명세서]({% post_url 2026-11-13-hometax-card-receipt-statement %})에 적어요.
-- 접대비·일반 승용차 비용처럼 공제 안 되는 매입은 [공제받지 못할 매입세액 명세서]({% post_url 2026-12-05-hometax-vat-nondeductible-input %})로 빼요.
+신고서 한 장을 매출 → 매입 → 공제 순서로 채우는 흐름은 [확정신고 작성 순서]({% post_url 2026-12-08-hometax-vat-final-return %})에 있어요. 내 사업에 해당하는 일이 있으면 아래 서식을 함께 채워요(일반과세자 기준, 간이과세자는 신고서가 달라요).
+
+| 서식·계산 | 이럴 때 채워요 |
+|---|---|
+| [수령명세서]({% post_url 2026-11-13-hometax-card-receipt-statement %}) | 카드·현금영수증으로 산 사업용 매입의 부가세를 공제받을 때 |
+| [불공제 명세서]({% post_url 2026-12-05-hometax-vat-nondeductible-input %}) | 받은 세금계산서 중에 접대비·일반 승용차 비용처럼 공제 안 되는 매입이 섞였을 때 |
+| [취득명세서]({% post_url 2026-12-09-hometax-vat-depreciable-assets %}) | 그 기간에 건물·기계장치·차량·비품 같은 감가상각자산을 샀을 때 |
+| [의제매입]({% post_url 2026-12-11-hometax-vat-deemed-input %}) | 음식점·떡집처럼 쌀·채소·고기 같은 면세 재료로 과세되는 음식·물건을 만들어 팔 때 |
+| [발행 집계표]({% post_url 2026-12-12-hometax-vat-card-issuance %}) | 소매·음식점처럼 손님을 상대하는 가게에서 카드로 결제받거나 현금영수증을 끊어 줬을 때 |
+| [공통매입]({% post_url 2026-12-14-hometax-vat-common-input-tax %}) | 과세·면세 사업을 같이 하고, 양쪽에 같이 쓴 매입이 있을 때 |
+
+조건과 금액 기준은 서식마다 달라서 각 글에서 확인해요. 공통매입세액은 [안분 예상 계산기](/calculators/common-input-tax/)로 대략 계산해 볼 수 있어요.
 
 ## 신고한 뒤에
 
