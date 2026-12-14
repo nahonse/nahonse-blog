@@ -558,3 +558,32 @@ body { background: $cream; }
   background: $brand-color; color: #fff; text-decoration: none; word-break: keep-all;
   b { color: $gold; font-size: 16px; } span { font-size: 14px; } &:hover, &:visited { color: #fff; text-decoration: none; } }
 .nh-season[hidden] { display: none; }
+
+// 글 위 확인 기준일
+.post-checked { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 0; font-size: 13.5px; color: #4d6b5c;
+  .ck-ico { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #1f7a5c; color: #fff; font-size: 12px; align-items: center; justify-content: center; }
+  b { color: #1f5c46; } }
+
+// 체크리스트 글
+.ck-step { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ck-btn { margin-left: auto; padding: 5px 12px; border: 2px solid #c9bfe0; border-radius: 999px; background: #fff; color: #5b34b8;
+  font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  &[aria-pressed="true"] { border-color: #1f7a5c; background: #1f7a5c; color: #fff; } }
+.ck-step.is-done { color: #8a8494; }
+.post-content tr.is-done td { color: #9a94a4; text-decoration: line-through; }
+.ck-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 18px; padding: 10px 14px; border-radius: 12px; background: #eef6f1; font-size: 14px;
+  b { color: #1f5c46; font-size: 16px; }
+  span { flex: 1 1 120px; height: 8px; border-radius: 99px; background: #d5e8dc; overflow: hidden; i { display: block; height: 100%; background: #1f7a5c; transition: width .2s; } }
+  small { flex-basis: 100%; color: #6b7d73; font-size: 12px; } }
+
+// 용어 풀이
+.glossary-term { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: help;
+  text-decoration: underline dotted #7a4fd0; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.glossary-tip { position: absolute; z-index: 900; padding: 12px 14px; border-radius: 12px; background: #fff; border: 2px solid $brand-color;
+  box-shadow: 0 6px 20px rgba(39, 19, 80, .18); font-size: 14px; line-height: 1.6; word-break: keep-all;
+  b { color: $brand-color; font-size: 15px; } p { margin: 4px 0 6px; color: #333; }
+  small { display: block; color: #8a8494; font-size: 12px; } a { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: #5b34b8; } }
+.glossary-list { margin: 0 0 24px; word-break: keep-all;
+  dt { margin: 16px 0 4px; font-weight: 800; color: $brand-color; font-size: 16.5px; scroll-margin-top: 80px; }
+  dd { margin: 0; padding: 0 0 12px; border-bottom: 1px solid #eee3cf; color: #333;
+    small { display: block; margin-top: 4px; color: #8a8494; font-size: 12.5px; } } }

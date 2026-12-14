@@ -43,3 +43,71 @@
     im.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); open(); } });
   });
 })();
+// 체크리스트 글(머리말 checklist: true): ①~⑩로 시작하는 소제목마다 "했어요" 체크 + 한눈에 보기 표에 진행 표시.
+// 저장하지 않는다(새로고침하면 지워짐) — "입력값은 저장되지 않아요" 원칙과 같게
+(function () {
+  var c = document.querySelector(".post-content[data-checklist]"); if (!c) return;
+  var NUM = "①②③④⑤⑥⑦⑧⑨⑩", steps = [];
+  c.querySelectorAll("h2").forEach(function (h) {
+    var n = NUM.indexOf(h.textContent.trim().charAt(0)); if (n < 0) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "ck-btn";
+    h.classList.add("ck-step"); h.appendChild(b); steps.push({ n: n, h: h, b: b, done: false });
+  });
+  if (!steps.length) return;
+  var rows = [];
+  c.querySelectorAll("table tr").forEach(function (tr) { var n = NUM.indexOf((tr.textContent.match(/[①-⑩]/) || [""])[0]); if (n >= 0) rows[n] = tr; });
+  var bar = document.createElement("div"); bar.className = "ck-progress"; bar.setAttribute("aria-live", "polite");
+  var t = (rows.length ? rows[rows.length - 1] : steps[0].h).closest("table") || steps[0].h;
+  t.parentNode.insertBefore(bar, t.nextSibling);
+  var draw = function () {
+    var k = 0;
+    steps.forEach(function (s) {
+      if (s.done) k++;
+      s.b.textContent = s.done ? "✔ 했어요" : "☐ 했으면 체크";
+      s.b.setAttribute("aria-pressed", s.done); s.h.classList.toggle("is-done", s.done);
+      if (rows[s.n]) rows[s.n].classList.toggle("is-done", s.done);
+    });
+    bar.innerHTML = '<b>' + k + ' / ' + steps.length + '</b> 했어요<span><i style="width:' + (k / steps.length * 100) + '%"></i></span><small>체크는 이 화면에서만 보이고 저장되지 않아요</small>';
+  };
+  steps.forEach(function (s) { s.b.addEventListener("click", function () { s.done = !s.done; draw(); }); });
+  draw();
+})();
+// 용어 풀이(_data/glossary.yml): 본문에서 용어가 처음 나올 때 점선 밑줄, 누르면 뜻. 제목·링크·표·인용·코드 안은 건드리지 않음
+(function () {
+  var c = document.querySelector(".post-content"), el = document.getElementById("glossary-data"); if (!c || !el) return;
+  var list = [];
+  try { var topic = c.getAttribute("data-topic"); JSON.parse(el.textContent).forEach(function (g) { if (g.topics && g.topics.indexOf(topic) < 0) return; g.terms.forEach(function (t) { [t.term].concat(t.also || []).forEach(function (w) { list.push({ w: w, t: t }); }); }); }); } catch (e) { return; }
+  list.sort(function (a, b) { return b.w.length - a.w.length; }); // 긴 말 먼저(공통매입세액 → 매입세액)
+  var seen = {}, SKIP = "H1,H2,H3,H4,A,TABLE,BLOCKQUOTE,CODE,PRE,BUTTON,FIGURE,.toc-box,.glossary-term,.mistake-box";
+  var walk = function () {
+    var tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentElement.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode); return nodes;
+  };
+  list.forEach(function (it) {
+    if (seen[it.t.term]) return;
+    var nodes = walk();
+    for (var i = 0; i < nodes.length; i++) {
+      var p = nodes[i].nodeValue.indexOf(it.w); if (p < 0) continue;
+      var r = nodes[i].splitText(p); r.splitText(it.w.length);
+      var b = document.createElement("button"); b.type = "button"; b.className = "glossary-term"; b.textContent = it.w; b.dataset.term = it.t.term;
+      r.parentNode.replaceChild(b, r); seen[it.t.term] = it.t; return;
+    }
+  });
+  var tip = document.createElement("div"); tip.className = "glossary-tip"; tip.hidden = true; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
+  var cur = null, close = function () { tip.hidden = true; cur = null; };
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".glossary-term");
+    if (!b) { if (!ev.target.closest(".glossary-tip")) close(); return; }
+    if (cur === b) return close();
+    var t = seen[b.dataset.term]; cur = b;
+    tip.innerHTML = "<b></b><p></p><small></small><a>용어 풀이 전체 보기 ›</a>";
+    tip.querySelector("b").textContent = t.term; tip.querySelector("p").textContent = t.def; tip.querySelector("small").textContent = "근거: " + t.law;
+    tip.querySelector("a").href = "/glossary/#" + encodeURIComponent(t.term);
+    tip.hidden = false;
+    var r = b.getBoundingClientRect(), w = Math.min(320, window.innerWidth - 24);
+    tip.style.width = w + "px";
+    tip.style.left = Math.max(12, Math.min(r.left + window.scrollX, window.scrollX + window.innerWidth - w - 12)) + "px";
+    tip.style.top = (r.bottom + window.scrollY + 8) + "px";
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+})();
