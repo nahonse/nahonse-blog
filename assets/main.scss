@@ -587,3 +587,9 @@ body { background: $cream; }
   dt { margin: 16px 0 4px; font-weight: 800; color: $brand-color; font-size: 16.5px; scroll-margin-top: 80px; }
   dd { margin: 0; padding: 0 0 12px; border-bottom: 1px solid #eee3cf; color: #333;
     small { display: block; margin-top: 4px; color: #8a8494; font-size: 12.5px; } } }
+
+// 용어 풀이 가상 예시(팝업·사전 페이지 공통)
+.g-ex { display: block; margin: 6px 0 8px; padding: 8px 10px; border-radius: 8px; background: #fbf6ec; border-left: 3px solid $gold; color: #3d3528; font-size: 13.5px; line-height: 1.6;
+  > span { display: inline-block; margin: 0 6px 2px 0; padding: 1px 7px; border-radius: 6px; background: $gold-dark; color: #fff; font-size: 11.5px; font-weight: 800; }
+  p { display: inline; margin: 0; color: inherit; } }
+.glossary-tip { max-height: 70vh; overflow: auto; }

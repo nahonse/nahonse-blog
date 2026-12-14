@@ -100,8 +100,9 @@
     if (!b) { if (!ev.target.closest(".glossary-tip")) close(); return; }
     if (cur === b) return close();
     var t = seen[b.dataset.term]; cur = b;
-    tip.innerHTML = "<b></b><p></p><small></small><a>용어 풀이 전체 보기 ›</a>";
+    tip.innerHTML = '<b></b><p></p><div class="g-ex"><span>가상 예시</span><p></p></div><small></small><a>용어 풀이 전체 보기 ›</a>';
     tip.querySelector("b").textContent = t.term; tip.querySelector("p").textContent = t.def; tip.querySelector("small").textContent = "근거: " + t.law;
+    var ex = tip.querySelector(".g-ex"); if (t.ex) ex.querySelector("p").textContent = t.ex; else ex.remove();
     tip.querySelector("a").href = "/glossary/#" + encodeURIComponent(t.term);
     tip.hidden = false;
     var r = b.getBoundingClientRect(), w = Math.min(320, window.innerWidth - 24);
