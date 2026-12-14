@@ -19,30 +19,6 @@
     window.addEventListener("hashchange", function () { if (hit()) set(true); });
   });
 })();
-// 본문 캡처를 누르면 크게 보기(2026-12-14 사용자: 휴대폰에서 캡처 글자가 작음). 다시 누르거나 Esc로 닫음
-(function () {
-  var c = document.querySelector(".post-content"); if (!c) return;
-  var box = document.createElement("div"); box.className = "img-zoom"; box.hidden = true;
-  box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "이미지 크게 보기");
-  box.innerHTML = '<img alt=""><p>누르면 닫혀요</p>'; document.body.appendChild(box);
-  var big = box.querySelector("img"), tip = box.querySelector("p");
-  var close = function () { box.hidden = true; document.body.style.overflow = ""; };
-  box.addEventListener("click", close);
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !box.hidden) close(); });
-  c.querySelectorAll("img").forEach(function (im) {
-    if (im.closest("a")) return; // 링크 걸린 그림은 링크 그대로
-    im.classList.add("zoomable"); im.tabIndex = 0;
-    var open = function () {
-      big.src = im.currentSrc || im.src; big.alt = im.alt;
-      // 휴대폰: 화면 폭에 맞추면 그대로라 원본 크기(최대 화면 2배)로 키우고 옆으로 밀어 보게
-      var w = window.innerWidth < 700 ? Math.min(im.naturalWidth, window.innerWidth * 2) : 0;
-      box.classList.toggle("wide", w > window.innerWidth); big.style.width = w > window.innerWidth ? w + "px" : "";
-      tip.textContent = box.classList.contains("wide") ? "옆으로 밀어 보세요 · 누르면 닫혀요" : "누르면 닫혀요";
-      box.hidden = false; box.scrollLeft = 0; document.body.style.overflow = "hidden"; };
-    im.addEventListener("click", open);
-    im.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); open(); } });
-  });
-})();
 // 체크리스트 글(머리말 checklist: true): ①~⑩로 시작하는 소제목마다 "했어요" 체크 + 한눈에 보기 표에 진행 표시.
 // 저장하지 않는다(새로고침하면 지워짐) — "입력값은 저장되지 않아요" 원칙과 같게
 (function () {

@@ -544,15 +544,6 @@ body { background: $cream; }
 .series-note { margin: 10px 0 0; font-size: 13px; color: #6b6380; }
 @media (max-width: 480px) { .series-btns { grid-template-columns: 1fr; } .series-next { grid-column: 1; } }
 
-// 캡처 크게 보기(assets/js/post-enhance.js)
-.post-content img.zoomable { cursor: zoom-in; }
-.img-zoom { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: rgba(20, 12, 36, .92); padding: 12px; overflow: auto; cursor: zoom-out;
-  &[hidden] { display: none; }
-  img { max-width: 100%; max-height: calc(100vh - 60px); object-fit: contain; background: #fff; border-radius: 6px; }
-  p { margin: 10px 0 0; color: #ddd; font-size: 13px; }
-  &.wide { align-items: flex-start; justify-content: flex-start; img { max-width: none; max-height: none; margin: auto 0; } p { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 999px; background: rgba(20, 12, 36, .85); color: #fff; white-space: nowrap; } } }
-
 // 홈 신고 시즌 띠
 .nh-season { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px;
   background: $brand-color; color: #fff; text-decoration: none; word-break: keep-all;
@@ -593,3 +584,25 @@ body { background: $cream; }
   > span { display: inline-block; margin: 0 6px 2px 0; padding: 1px 7px; border-radius: 6px; background: $gold-dark; color: #fff; font-size: 11.5px; font-weight: 800; }
   p { display: inline; margin: 0; color: inherit; } }
 .glossary-tip { max-height: 70vh; overflow: auto; }
+
+// 고친 기록(_layouts/post.html, 머리말 updates)
+.post-updates { margin: 28px 0 0; padding: 14px 16px; border: 1px solid #e4dcf2; border-radius: 14px; background: #fcfbfe; font-size: 14px; word-break: keep-all;
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { margin: 4px 0; padding-left: 0; color: #444; line-height: 1.6; }
+  time { display: inline-block; min-width: 82px; margin-right: 6px; color: $brand-color; font-weight: 700; font-variant-numeric: tabular-nums; } }
+.post-updates-title { margin: 0 0 6px; font-weight: 800; color: $brand-color; }
+.post-updates-foot { margin: 8px 0 0; font-size: 12.5px; color: #8a8494; a { color: #5b34b8; } }
+
+// 계산기 검산 공개(assets/js/calc-verify.js)
+.calc-verify { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: -4px 0 14px; padding: 8px 12px; border-radius: 10px; background: #eef6f1; font-size: 13.5px; color: #4d6b5c;
+  > span:first-child { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #1f7a5c; color: #fff; font-size: 12px; align-items: center; justify-content: center; }
+  b { color: #1f5c46; } a { margin-left: auto; color: #1f7a5c; font-weight: 700; }
+  &.is-fail { background: #fdecea; color: #b3261e; font-weight: 700; } }
+.calc-verify-box { margin: 16px 0 0; padding: 10px 14px; border: 1px solid #d5e8dc; border-radius: 12px; background: #fafdfb; font-size: 13.5px;
+  summary { cursor: pointer; font-weight: 800; color: #1f5c46; }
+  table { width: 100%; margin: 10px 0 6px; border-collapse: collapse; display: table; }
+  th, td { padding: 6px 4px; border-bottom: 1px solid #e3efe7; text-align: left; vertical-align: top; word-break: keep-all; }
+  th { color: #6b7d73; font-size: 12.5px; }
+  td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+  tr.fail td { color: #b3261e; font-weight: 700; }
+  p { margin: 4px 0 0; color: #6b7d73; font-size: 12.5px; } }

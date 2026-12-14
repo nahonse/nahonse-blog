@@ -6,6 +6,10 @@ topic: 세금계산서
 image: /assets/images/cards/hometax-e-tax-invoice.png
 law_checked: 2026-12-09
 screen_checked: 2026-11
+last_modified_at: 2026-12-09 00:00:00 +0900
+updates:
+  - date: 2026-12-09
+    note: "필수 기재 사항에 공급자 정보를 더하고 수정발급 글을 연결했어요"
 ---
 
 거래처에서 "세금계산서 끊어 주세요"라는 말을 들으면, 홈택스에서 직접 발급할 수 있어요. 이 글은 운영자가 2026년 11월에 본인 사업자 계정으로 **전자세금계산서 건별발급** 화면을 열고 발급 직전까지 따라 간 순서를 정리했어요.

@@ -7,6 +7,10 @@ image: /assets/images/cards/hometax-tax-invoice-list-check.png
 who: [일반과세자]
 law_checked: 2026-12-09
 screen_checked: 2026-11
+last_modified_at: 2026-12-09 00:00:00 +0900
+updates:
+  - date: 2026-12-09
+    note: "공식 자료로 다시 검토해 단서와 출처 시행일을 보완했어요"
 ---
 
 부가세 신고 전에는 내가 발급한 세금계산서(매출)와 받은 세금계산서(매입)가 빠짐없이 들어왔는지 먼저 확인해야 해요. 이 글은 홈택스 **전자세금계산서 목록조회**와 **합계표 조회**에서 건별 목록과 분기 합계를 보는 순서를 2026년 11월 화면으로 정리했어요.

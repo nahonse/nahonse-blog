@@ -84,6 +84,7 @@ description: 2026년 귀속 부가가치세를 일반과세자·간이과세자�
   <div id="calc-test" hidden></div>
 </div>
 
+<script src="{{ "/assets/js/calc-verify.js" | relative_url }}"></script>
 <script>
 (function () {
   // ===== 세율·금액 (2026년 귀속). 여기만 고친다 =====
@@ -197,13 +198,7 @@ description: 2026년 귀속 부가가치세를 일반과세자·간이과세자�
   });
   render();
 
-  if (/[?&]test\b/.test(location.search)) {
-    var box = document.getElementById("calc-test"), fails = 0;
-    box.hidden = false;
-    box.innerHTML = "<p class=\"calc-info-title\">검산</p>" + TESTS.map(function (t) {
-      var got = t[1](t[2]).total, ok = got === t[3]; if (!ok) fails++;
-      return "<div class=\"" + (ok ? "pass" : "fail") + "\">" + (ok ? "통과" : "실패") + " · " + t[0] + " · 기대 " + t[3] + " / 계산 " + got + "</div>";
-    }).join("") + "<p id=\"calc-test-summary\">" + (fails ? "TEST FAIL " + fails : "TEST PASS " + TESTS.length) + "</p>";
-  }
+  // 검산: 열 때마다 다시 계산해 공개(assets/js/calc-verify.js)
+  window.calcVerify(TESTS.map(function (t) { var got = t[1](t[2]).total; return [t[0], got, t[3]]; }), '환급');
 })();
 </script>

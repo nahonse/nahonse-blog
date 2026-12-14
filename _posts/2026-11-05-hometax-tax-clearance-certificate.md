@@ -6,6 +6,10 @@ topic: 민원증명
 image: /assets/images/cards/hometax-tax-clearance-certificate.png
 law_checked: 2026-12-09
 screen_checked: 2026-11
+last_modified_at: 2026-12-09 00:00:00 +0900
+updates:
+  - date: 2026-12-09
+    note: "유효기간 예외를 지정납부기한 기준으로 바로잡고 출처(시행령)를 더했어요"
 ---
 
 국가·지방자치단체 같은 곳에서 공사·용역 대금을 받으려면 **납세증명서**를 내야 하는 경우가 있어요 [1]. 흔히 "국세완납증명서"라고 부르는 서류예요. 이 글은 홈택스에서 신청하는 순서부터 **실제로 발급된 증명서 화면**까지 정리했어요.

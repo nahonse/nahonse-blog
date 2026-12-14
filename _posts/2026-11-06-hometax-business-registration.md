@@ -6,6 +6,10 @@ topic: 사업자 기본
 image: /assets/images/cards/hometax-business-registration.png
 law_checked: 2026-12-09
 screen_checked: 2026-11
+last_modified_at: 2026-12-09 00:00:00 +0900
+updates:
+  - date: 2026-12-09
+    note: "공식 자료로 다시 검토해 출처 조문의 시행일 표기를 바로잡았어요"
 ---
 
 사업을 시작하면 **사업 개시일부터 20일 이내**에 사업자등록을 신청해야 해요 [1]. 세무서에 가지 않아도 홈택스에서 신청할 수 있어요. 이 글은 운영자가 2026년 11월에 직접 개인사업자 등록을 신청하고 등록증을 받기까지의 화면을 순서대로 정리했어요.

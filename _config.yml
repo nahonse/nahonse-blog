@@ -2,6 +2,10 @@
 title: 나혼세
 description: 소상공인 사장님이 세무대리인 없이 홈택스로 직접 신고할 수 있도록 국세청 자료를 바탕으로 정리합니다.
 lang: ko
+# 구조화 데이터(jekyll-seo-tag)의 글 작성자. 개인 운영 사이트라 사이트 이름 + 소개 페이지로 둔다
+author:
+  name: 나혼세
+  url: "https://nahonse.kr/about/"
 url: "https://nahonse.kr"
 baseurl: ""
 
