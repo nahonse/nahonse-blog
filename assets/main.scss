@@ -550,7 +550,7 @@ body { background: $cream; }
   &[hidden] { display: none; }
   img { max-width: 100%; max-height: calc(100vh - 60px); object-fit: contain; background: #fff; border-radius: 6px; }
   p { margin: 10px 0 0; color: #ddd; font-size: 13px; }
-  &.wide { align-items: flex-start; justify-content: flex-start; img { max-width: none; max-height: none; margin: auto 0; } p { position: fixed; bottom: 12px; left: 0; right: 0; text-align: center; } } }
+  &.wide { align-items: flex-start; justify-content: flex-start; img { max-width: none; max-height: none; margin: auto 0; } p { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 999px; background: rgba(20, 12, 36, .85); color: #fff; white-space: nowrap; } } }
 
 // 홈 신고 시즌 띠
 .nh-season { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px;
