@@ -529,3 +529,30 @@ body { background: $cream; }
 .post-content a:not([class]) { color: #5b34b8; font-weight: 600; text-decoration: underline;
   text-decoration-color: rgba(91, 52, 184, .35); text-underline-offset: 3px;
   &:hover, &:focus { color: $brand-color; text-decoration-color: currentColor; } }
+
+// 글 아래 계산기 상자·연재 이전/다음(_includes/post-extras.html)
+.post-extra { margin: 28px 0 0; }
+.series-nav { margin: 24px 0 0; padding: 16px; border-radius: 16px; background: #f7f5fa; word-break: keep-all; }
+.series-head { margin: 0 0 10px; font-size: 14px; color: #6b6380;
+  a { color: $brand-color; font-weight: 800; text-decoration: none; } span { margin-left: 6px; } }
+.series-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.series-btns a { display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 2px solid #e4dcf2; border-radius: 12px;
+  background: #fff; color: #222; font-size: 14.5px; font-weight: 700; line-height: 1.4; text-decoration: none; min-width: 0;
+  small { color: #7a4fd0; font-size: 12.5px; } &:hover { border-color: $brand-color; text-decoration: none; } }
+.series-next { grid-column: 2; text-align: right; }
+.series-note { margin: 10px 0 0; font-size: 13px; color: #6b6380; }
+@media (max-width: 480px) { .series-btns { grid-template-columns: 1fr; } .series-next { grid-column: 1; } }
+
+// 캡처 크게 보기(assets/js/post-enhance.js)
+.post-content img.zoomable { cursor: zoom-in; }
+.img-zoom { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(20, 12, 36, .92); padding: 12px; overflow: auto; cursor: zoom-out;
+  &[hidden] { display: none; }
+  img { max-width: 100%; max-height: calc(100vh - 60px); object-fit: contain; background: #fff; border-radius: 6px; }
+  p { margin: 10px 0 0; color: #ddd; font-size: 13px; } }
+
+// 홈 신고 시즌 띠
+.nh-season { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px;
+  background: $brand-color; color: #fff; text-decoration: none; word-break: keep-all;
+  b { color: $gold; font-size: 16px; } span { font-size: 14px; } &:hover, &:visited { color: #fff; text-decoration: none; } }
+.nh-season[hidden] { display: none; }

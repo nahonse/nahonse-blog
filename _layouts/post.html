@@ -70,6 +70,7 @@ layout: default
   <div class="post-content e-content{% if toon_hit > 0 %} has-toon{% endif %}" itemprop="articleBody">
     {{ content }}
   </div>
+  {%- include post-extras.html -%}
 
   {%- if site.disqus.shortname -%}
     {%- include disqus_comments.html -%}

@@ -19,3 +19,21 @@
     window.addEventListener("hashchange", function () { if (hit()) set(true); });
   });
 })();
+// 본문 캡처를 누르면 크게 보기(2026-12-14 사용자: 휴대폰에서 캡처 글자가 작음). 다시 누르거나 Esc로 닫음
+(function () {
+  var c = document.querySelector(".post-content"); if (!c) return;
+  var box = document.createElement("div"); box.className = "img-zoom"; box.hidden = true;
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "이미지 크게 보기");
+  box.innerHTML = '<img alt=""><p>누르면 닫혀요</p>'; document.body.appendChild(box);
+  var big = box.querySelector("img");
+  var close = function () { box.hidden = true; document.body.style.overflow = ""; };
+  box.addEventListener("click", close);
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !box.hidden) close(); });
+  c.querySelectorAll("img").forEach(function (im) {
+    if (im.closest("a")) return; // 링크 걸린 그림은 링크 그대로
+    im.classList.add("zoomable"); im.tabIndex = 0;
+    var open = function () { big.src = im.currentSrc || im.src; big.alt = im.alt; box.hidden = false; document.body.style.overflow = "hidden"; };
+    im.addEventListener("click", open);
+    im.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); open(); } });
+  });
+})();

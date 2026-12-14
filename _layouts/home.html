@@ -7,6 +7,11 @@ layout: default
   분야: 세무 일정, 세금계산서, 민원증명, 부가세, 종합소득세, 사업자 기본, 원천세·지급명세서(아이콘 없음, 최신 글에만)
 {%- endcomment -%}
 <div class="home">
+  {%- comment -%} 신고 시즌 띠: 보이는 기간은 data-from~data-to(한국 시간 기준 날짜, 끝 날 포함). 시즌이 바뀌면 날짜·문구만 고친다 {%- endcomment -%}
+  <a class="nh-season" href="{{ "/topics/vat/" | relative_url }}" data-from="2026-12-14" data-to="2027-01-25" hidden>
+    <b>부가세 확정신고 1월 25일까지</b><span>2026년 2기(7~12월분) · 신고 순서대로 보기 →</span>
+  </a>
+  <script>(function(){var e=document.querySelector(".nh-season"),d=new Date(Date.now()+9*36e5).toISOString().slice(0,10);if(d>=e.dataset.from&&d<=e.dataset.to)e.hidden=false;})();</script>
   <div class="nh-hero">
     <div class="nh-hero-text">
       <h1 class="nh-hero-title">혼자 하는 사장님도<br><b>홈택스 화면 그대로</b> <span class="nw">따라 해요</span></h1>

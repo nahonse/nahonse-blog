@@ -1,0 +1,26 @@
+{%- comment -%} 글 아래: 계산기 바로가기(_data/calc_links.yml) + 연재 이전·다음(_data/series.yml) {%- endcomment -%}
+{%- assign ck = site.data.calc_links.posts[page.slug] -%}
+{%- if ck -%}{%- assign cc = site.data.calc_links.calcs[ck] -%}
+<div class="post-extra"><a class="calc-card" href="{{ cc.url | relative_url }}">
+  <span class="calc-card-ico" aria-hidden="true">{{ cc.ico }}</span>
+  <span class="calc-card-body"><strong>{{ cc.name }}</strong><span>{{ cc.desc }} · 참고용</span></span>
+  <span class="calc-card-go">계산해 보기 ›</span>
+</a></div>
+{%- endif -%}
+{%- for s in site.data.series -%}{%- assign sv = s[1] -%}
+{%- for p in sv.posts -%}{%- if p == page.slug -%}
+{%- assign i = forloop.index0 -%}{%- assign n = sv.posts | size -%}
+{%- assign pi = i | minus: 1 -%}{%- assign ni = i | plus: 1 -%}
+<nav class="series-nav" aria-label="{{ sv.title }}">
+  <p class="series-head"><a href="{{ sv.hub | relative_url }}">{{ sv.title }}</a> <span>{{ forloop.index }} / {{ n }}단계</span></p>
+  <div class="series-btns">
+  {%- if i > 0 -%}{%- assign ps = sv.posts[pi] -%}{%- for q in site.posts -%}{%- if q.slug == ps -%}
+    <a class="series-prev" href="{{ q.url | relative_url }}"><small>‹ 이전 단계</small>{{ q.title | split: ": " | first }}</a>
+  {%- endif -%}{%- endfor -%}{%- endif -%}
+  {%- if ni < n -%}{%- assign ns = sv.posts[ni] -%}{%- for q in site.posts -%}{%- if q.slug == ns -%}
+    <a class="series-next" href="{{ q.url | relative_url }}"><small>다음 단계 ›</small>{{ q.title | split: ": " | first }}</a>
+  {%- endif -%}{%- endfor -%}{%- endif -%}
+  </div>
+  {%- if sv.note -%}<p class="series-note">{{ sv.note }}</p>{%- endif -%}
+</nav>
+{%- endif -%}{%- endfor -%}{%- endfor -%}
