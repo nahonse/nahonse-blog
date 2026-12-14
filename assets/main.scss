@@ -517,8 +517,9 @@ body { background: $cream; }
   transition: border-color .15s, box-shadow .15s;
   &:hover, &:focus-visible { border-color: $brand-color; box-shadow: 0 4px 14px rgba(39,19,80,.12); text-decoration: none; }
 }
-.calc-card-ico { grid-area: ico; width: 52px; height: 52px; border-radius: 14px; background: #f3effa;
-  display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.calc-card-ico { grid-area: ico; width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -.02em;
+  &.t-vat { background: #5b34b8; } &.t-income { background: #1f7a5c; } &.t-etc { background: #8a6a3f; } }
 .calc-card-body { grid-area: body; min-width: 0; display: flex; flex-direction: column; gap: 3px;
   strong { color: $brand-color; font-size: 16.5px; line-height: 1.4; }
   span { color: #6b6380; font-size: 14px; line-height: 1.5; } }

@@ -1,8 +1,8 @@
-# 글 아래 계산기 바로가기 상자. 슬러그: 계산기 키(아래 calcs). 본문에 이미 계산기 링크가 있는 글은 넣지 않는다.
+# 글 아래 계산기 바로가기 상자. ico = 분야 이름표 글자(부가·소득·기타), tag = 색(vat·income·etc). 슬러그: 계산기 키(아래 calcs). 본문에 이미 계산기 링크가 있는 글은 넣지 않는다.
 calcs:
-  vat: { url: /calculators/vat/, ico: "🧮", name: 부가세 예상 세액 계산기, desc: 매출·매입을 넣으면 일반·간이과세자 부가세를 대략 계산해요 }
-  freelancer: { url: /calculators/freelancer-income-tax/, ico: "💸", name: 3.3% 프리랜서 종합소득세 예상 세액 계산기, desc: 5월에 돌려받을지 더 낼지 단순경비율로 예상해요 }
-  common: { url: /calculators/common-input-tax/, ico: "⚖️", name: 공통매입세액 안분 예상 계산기, desc: 과세·면세 겸업의 공통매입세액 중 불공제 금액을 예상해요 }
+  vat: { url: /calculators/vat/, ico: 부가, tag: vat, name: 부가세 예상 세액 계산기, desc: 매출·매입을 넣으면 일반·간이과세자 부가세를 대략 계산해요 }
+  freelancer: { url: /calculators/freelancer-income-tax/, ico: 소득, tag: income, name: 3.3% 프리랜서 종합소득세 예상 세액 계산기, desc: 5월에 돌려받을지 더 낼지 단순경비율로 예상해요 }
+  common: { url: /calculators/common-input-tax/, ico: 부가, tag: vat, name: 공통매입세액 안분 예상 계산기, desc: 과세·면세 겸업의 공통매입세액 중 불공제 금액을 예상해요 }
 posts:
   hometax-tax-invoice-list-check: vat
   hometax-vat-final-return: vat

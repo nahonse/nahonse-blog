@@ -2,7 +2,7 @@
 {%- assign ck = site.data.calc_links.posts[page.slug] -%}
 {%- if ck -%}{%- assign cc = site.data.calc_links.calcs[ck] -%}
 <div class="post-extra"><a class="calc-card" href="{{ cc.url | relative_url }}">
-  <span class="calc-card-ico" aria-hidden="true">{{ cc.ico }}</span>
+  <span class="calc-card-ico t-{{ cc.tag }}">{{ cc.ico }}</span>
   <span class="calc-card-body"><strong>{{ cc.name }}</strong><span>{{ cc.desc }} · 참고용</span></span>
   <span class="calc-card-go">계산해 보기 ›</span>
 </a></div>
