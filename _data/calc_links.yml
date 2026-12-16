@@ -8,6 +8,7 @@ posts:
   hometax-vat-final-return: vat
   hometax-card-receipt-statement: vat
   hometax-vat-card-issuance: vat
+  hometax-vat-einvoice-credit: vat
   hometax-vat-mock-compare: vat
   hometax-vat-preliminary-notice: vat
   hometax-vat-payment-refund: vat

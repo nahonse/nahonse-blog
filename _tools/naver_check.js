@@ -2,7 +2,7 @@
 const fs=require("fs"),path=require("path");
 const [root,...pairs]=process.argv.slice(2); // pairs: slug:logNo
 const UA={headers:{"User-Agent":"Mozilla/5.0"}};
-const dec=s=>s.replace(/<[^>]+>/g,"").replace(/&nbsp;|​/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/&middot;/g,"·").replace(/&amp;/g,"&");
+const dec=s=>s.replace(/<[^>]+>/g,"").replace(/&nbsp;|​/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/&middot;/g,"·").replace(/&#x([0-9a-f]+);/gi,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&amp;/g,"&");
 const norm=s=>s.split("**").join("").replace(/\s+/g,"");
 (async()=>{for(const p of pairs){const [slug,log]=p.split(":");
  const raw=fs.readFileSync(path.join(root,"_naver",slug,"post.txt"),"utf8").replace(/\r/g,"");

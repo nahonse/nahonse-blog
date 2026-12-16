@@ -59,6 +59,26 @@ const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})
 
 const decks = {
   // 12/10 사용자: 칸마다 고양이·강아지 보이는 키를 같게 — h = 목표 키 × max(1, 그림 가로세로비/0.75)(넓은 그림은 상자 안에서 줄어 보임)
+  "hometax-vat-einvoice-credit": {
+    picScale: 1,
+    title: "전자세금계산서 발급하면 <b>건당 200원</b>",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-home-night") + pic("cat-laptop", 235, 625, 450, { rot: 0 }),
+        talk: [["", "홈택스로 세금계산서 발급했는데<br>공제받는 게 있다면서요?"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-waiting") + pic("cat-contract", 120, 605, 340, { rot: -1 }) + pic("dog-laptop-point", 335, 605, 392, { rot: 0 }),
+        talk: [["이웃 사장님", "작년 공급가액 <em>3억원 미만</em>이거나<br>올해 개업했으면 <em>건당 200원</em>,<br>1년에 100만원까지 빼 줘요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-shop") + pic("cat-point-right", 135, 610, 388, { rot: -1 }) + pic("dog-coffee", 372, 610, 322, { rot: 1 }),
+        talk: [["", "환급 신고면<br>환급이 더 늘어나요?"], ["이웃 사장님", "<em>납부할 세액이 한도</em>라<br>환급이면 0원이에요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-phone-relief", 135, 600, 340, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 339, { rot: 2 }),
+        talk: [["이웃 사장님", "신고서에 넣는 칸<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-vat-common-input-tax": {
     picScale: 1,
     title: "과세·면세 같이 하면 <b>공통매입세액</b> 나누기",
