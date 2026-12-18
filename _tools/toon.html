@@ -59,6 +59,26 @@ const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})
 
 const decks = {
   // 12/10 사용자: 칸마다 고양이·강아지 보이는 키를 같게 — h = 목표 키 × max(1, 그림 가로세로비/0.75)(넓은 그림은 상자 안에서 줄어 보임)
+  "hometax-payment-deadline-extension": {
+    picScale: 1,
+    title: "부가세 기한까지 못 낼 때 <b>납부기한 연장</b>",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-living") + pic("cat-laptop-worry", 235, 625, 430, { rot: 0 }),
+        talk: [["", "거래처 대금이 늦게 들어와서<br>1월 25일까지 부가세를<br>다 못 낼 것 같아요"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-office") + pic("cat-listen", 105, 605, 262, { rot: -1 }) + pic("dog-board", 345, 610, 440, { rot: 0 }),
+        talk: [["이웃 사장님", "사업 위기 같은 사유가 있으면<br><em>기한 3일 전까지</em> 연장 신청!<br>승인되면 최대 9개월,<br>나눠 낼 수도 있어요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-waiting") + pic("cat-present2", 135, 610, 360, { rot: -1 }) + pic("dog-handover", 345, 615, 400, { rot: 1 }),
+        talk: [["", "그럼 신고도<br>나중에 해도 되죠?"], ["이웃 사장님", "아니요, <em>신고는 1월 25일까지</em>예요<br>늦추는 건 내는 날이에요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-excited", 135, 600, 340, { rot: -2 })
+          + pic("dog-point-right", 340, 600, 339, { rot: 2 }),
+        talk: [["이웃 사장님", "신청서 칸 채우는 법<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-vat-einvoice-credit": {
     picScale: 1,
     title: "전자세금계산서 발급하면 <b>건당 200원</b>",

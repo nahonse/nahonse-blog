@@ -16,3 +16,4 @@ vat-final:
     - hometax-vat-common-input-tax
     - hometax-vat-einvoice-credit
     - hometax-vat-payment-refund
+    - hometax-payment-deadline-extension
