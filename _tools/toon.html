@@ -59,6 +59,26 @@ const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})
 
 const decks = {
   // 12/10 사용자: 칸마다 고양이·강아지 보이는 키를 같게 — h = 목표 키 × max(1, 그림 가로세로비/0.75)(넓은 그림은 상자 안에서 줄어 보임)
+  "hometax-e-notice-credit": {
+    picScale: 1,
+    title: "고지서를 휴대폰으로 <b>전자고지 신청</b>",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-cafe") + pic("cat-walk-papers", 235, 625, 455, { rot: 0 }),
+        talk: [["", "세금 고지서가 우편으로 와서<br>자꾸 늦게 봐요<br>휴대폰으로 받을 순 없나요?"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-office") + pic("cat-memo", 115, 610, 334, { rot: -1 }) + pic("dog-checklist", 345, 610, 314, { rot: 0 }),
+        talk: [["이웃 사장님", "홈택스에서 <em>전자고지</em>를 신청하면<br>카톡·문자로 알려 줘요<br>예정고지·중간예납 고지서는<br><em>1건당 1,000원</em> 공제!", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-shop") + pic("cat-present", 128, 628, 346, { rot: -1 }) + pic("dog-reach", 350, 628, 342, { rot: 1 }),
+        talk: [["", "오늘 신청하면<br>다음 고지서부터 공제돼요?"], ["이웃 사장님", "<em>다음다음 달 이후</em> 송달분부터예요<br>4월 예정고지면 <em>2월까지</em> 신청!", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-phone", 132, 600, 358, { rot: -2 })
+          + pic("dog-point-right", 345, 600, 340, { rot: 2 }),
+        talk: [["이웃 사장님", "신청 화면<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-payment-deadline-extension": {
     picScale: 1,
     title: "부가세 기한까지 못 낼 때 <b>납부기한 연장</b>",
