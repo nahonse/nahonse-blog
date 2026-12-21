@@ -59,6 +59,26 @@ const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})
 
 const decks = {
   // 12/10 사용자: 칸마다 고양이·강아지 보이는 키를 같게 — h = 목표 키 × max(1, 그림 가로세로비/0.75)(넓은 그림은 상자 안에서 줄어 보임)
+  "hometax-tax-invoice-late-penalty": {
+    picScale: 1,
+    title: "세금계산서 늦게 끊으면 <b>가산세 얼마?</b>",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-home-night") + pic("cat-panic", 240, 625, 360, { rot: 0 }),
+        talk: [["", "앗, 11월 거래 세금계산서를<br>깜빡하고 아직 안 끊었어요!<br>지금이라도 끊어도 되나요?"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-shop") + pic("cat-contract", 120, 610, 338, { rot: -1 }) + pic("dog-talk", 345, 610, 308, { rot: 0 }),
+        talk: [["이웃 사장님", "지금 끊어도 돼요<br>다만 기한(<em>12월 10일</em>)이 지나서<br><em>지연발급 1%</em>가 붙어요", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-office") + pic("cat-memo-kneel", 120, 620, 325, { rot: -1 }) + pic("dog-point-left", 350, 615, 333, { rot: 1 }),
+        talk: [["", "어차피 늦었으니<br>그냥 안 끊어도 되죠?"], ["이웃 사장님", "<em>1월 25일</em>까지 안 끊으면<br><em>미발급 2%</em>로 올라가요", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-idea", 120, 600, 391, { rot: -2 })
+          + pic("dog-point-right", 352, 600, 340, { rot: 2 }),
+        talk: [["이웃 사장님", "날짜별 계산<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-e-notice-credit": {
     picScale: 1,
     title: "고지서를 휴대폰으로 <b>전자고지 신청</b>",
