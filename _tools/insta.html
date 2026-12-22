@@ -972,6 +972,11 @@ const decks = {
 // 인스타 API는 묶음 10장까지(2026-12-01): 긴 덱은 "<슬러그>-ig" 덱으로 골라 ig-1~10.png로 렌더, 사이트·네이버용 n.png는 그대로
 (() => { const k = "hometax-freelancer-withholding-tax", d = decks[k]; let st = 1;
   decks[k + "-ig"] = { ...d, slides: [1, 2, 4, 5, 9, 10, 12, 15, 16, 17].map(n => d.slides[n - 1]).map(s => s.type === "step" ? { ...s, step: st++ } : s) }; })();
+// 네이버 전용(2026-12-22): 전자고지 1,000원 공제 삭제 뒤 다시 쓴 네이버 원고용. 3~8장만 렌더(1·2·9장은 naver-card.html 같은 키), 쪽 번호를 9장 묶음에 맞춤
+(() => { const d = decks["hometax-e-notice-credit"], st = d.slides.slice(3, 9).map(x => ({ ...x }));
+  st[3].caption = "① 화면엔 '1천원 공제' 안내가 남아 있지만 **2027.1.1. 이후 송달분은 공제 없음** ② 신청 다음 날부터 **우편 발송 안 함** ③ 홈택스에 **저장된 때** 받은 것으로 봐요";
+  st[5].caption = "① 열람여부 '미열람'으로 조회 ② '전자고지 세액공제' 칸은 남아 있지만 **2027년 송달분부터 공제 없음**. 열람은 06:00~24:00";
+  decks["hometax-e-notice-2027"] = { ...d, date: "2026.12.22 기준", slides: [d.slides[0], d.slides[1], ...st, d.slides[9]] }; })();
 const md = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g, "<b class=\"em\">$1</b>");
 const [slug, n] = decodeURIComponent(location.hash.slice(1)).split("/");
 const deck = decks[slug];
