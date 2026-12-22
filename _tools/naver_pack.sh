@@ -19,7 +19,7 @@ while [ $# -ge 2 ]; do
   tags=$(awk '/^\[태그\]/{getline; print; exit}' "$src")
   cat=$(awk '/^\[카테고리\]/{getline; print; exit}' "$src")
   catline=""; [ -n "$cat" ] && catline="<p><b>0. 카테고리</b> <b style=\"color:#c2410c\">$cat</b> (발행 설정에서 선택)</p>"
-  body=$(awk '/^\[본문\]/{f=1;next} /^\[(카테고리|태그)\]/{f=0} f' "$src" | sed -E 's/&/\&amp;/g; s/</\&lt;/g; s#^\[사진 1\]$#@@REP@@#; t;s#^\[사진 ([0-9]+)\]$#<p><img src="'"$SITE"'/assets/insta/'"$s"'/\1.png" width="540"></p>#; t; s#^$#<p>\&nbsp;</p>#; t; s#\*\*([^*]+)\*\*#<b style="color:\#c0392b">\1</b>#g; s#(https?://[^ <]+)#<a href="\1">\1</a>#g; s#^(.*)$#<p>\1</p>#')  # **문장** = 빨간 굵은 글씨(링크 안내 강조), 주소는 눌리는 링크로(유입 목적)
+  body=$(awk '/^\[본문\]/{f=1;next} /^\[(카테고리|태그)\]/{f=0} f' "$src" | sed -E 's/&/\&amp;/g; s/</\&lt;/g; t x; :x; s#^\[사진 1\]$#@@REP@@#; t;s#^\[사진 ([0-9]+)\]$#<p><img src="'"$SITE"'/assets/insta/'"$s"'/\1.png" width="540"></p>#; t; s#^$#<p>\&nbsp;</p>#; t; s#^(■.*)$#<p><span style="font-size:19px"><b style="color:\#5b34b8">\1</b></span></p>#; t; s#\*\*([^*]+)\*\*#<b style="color:\#c0392b;background-color:\#fff3b0">\1</b>#g; s#(https?://[^ <]+)#<a href="\1">\1</a>#g; s#^(.*)$#<p><span style="font-size:16px">\1</span></p>#')  # 12-22 사용자: 글씨 키움(본문 16px·■ 소제목 19px 보라 굵게), **문장** = 빨간 굵은 글씨+노란 바탕 강조, 주소는 눌리는 링크로(유입 목적). "t x; :x"는 &·< 치환이 뒤의 t를 잘못 건너뛰게 하는 것을 막음
   # 첫 장은 사진 파일을 본문에 직접 담는다(data URI). 주소 사진과 달리 네이버가 파일로 받아 대표 사진이 될 수 있다.
   # shortcut: 11-16 기준 네이버에서 아직 시험 전, 안 되면 대표사진.png를 직접 올리는 안내(4번)로 처리
   body="${body/@@REP@@/<p><img src=\"data:image/png;base64,$(base64 -w0 "$d/대표사진.png")\" width=\"540\"></p>}"
