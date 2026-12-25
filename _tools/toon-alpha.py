@@ -1,5 +1,5 @@
 # Azure로 만든 캐릭터 그림(흰 배경)을 배경 투명 PNG로 바꾸고 캐릭터 둘레로 잘라 assets/toon/ 형식으로 만든다.
-# 사용: python -I _tools/toon-alpha.py <입력 폴더> <출력 폴더> [이름 ...]   (이름이 없으면 폴더의 cat-*·dog-* 전부)
+# 사용: python -I _tools/toon-alpha.py <입력 폴더> <출력 폴더> [이름 ...]   (이름이 없으면 폴더의 cat-*·dog-*·owl-* 전부)
 # 배경 지우기: 가장자리에서 이어진 흰색만 지운다(눈 흰자·하이라이트는 테두리 안이라 남음). 선 바깥 옅은 테는 밝기만큼 반투명.
 import os, subprocess, sys
 from collections import deque
@@ -52,7 +52,7 @@ def convert(src, dst):
 
 src_dir, out_dir, *names = sys.argv[1:]
 os.makedirs(out_dir, exist_ok=True)
-names = names or sorted(f[:-4] for f in os.listdir(src_dir) if f.endswith(".png") and f.startswith(("cat-", "dog-")))
+names = names or sorted(f[:-4] for f in os.listdir(src_dir) if f.endswith(".png") and f.startswith(("cat-", "dog-", "owl-")))
 for n in names:
     ww, hh, iw = convert(os.path.join(src_dir, n + ".png"), os.path.join(out_dir, n + ".png"))
     print(f"{n}: {ww}x{hh}, 안쪽 흰색 {iw}px")

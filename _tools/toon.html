@@ -59,6 +59,26 @@ const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})
 
 const decks = {
   // 12/10 사용자: 칸마다 고양이·강아지 보이는 키를 같게 — h = 목표 키 × max(1, 그림 가로세로비/0.75)(넓은 그림은 상자 안에서 줄어 보임)
+  "2027-tax-changes-small-business": {
+    picScale: 1,
+    title: "2027년 달라지는 세금 <b>언제부터?</b>",
+    date: "2026.12",
+    cells: [
+      { bg: "#fdf1d6",
+        scene: bgimg("bg-shop") + pic("cat-calendar", 245, 625, 470, { rot: 0 }),
+        talk: [["", "세법이 바뀌었다던데<br>1월 1일부터<br>전부 달라지는 거예요?"]] },
+      { bg: "#e3eefb",
+        scene: bgimg("bg-office") + pic("cat-listen", 118, 612, 330, { rot: 0 }) + pic("owl-read", 350, 612, 342, { rot: 0 }),
+        talk: [["문서 찾는 부엉이", "바뀌는 날이 달라요<br>프리랜서에게 <em>1월 1일 이후</em><br>주는 돈은 3.3% 대신 <em>2.2%</em><br>(일부 업종은 그대로)", "r"]] },
+      { bg: "#ede7f6",
+        scene: bgimg("bg-living") + pic("cat-present2", 118, 632, 385, { rot: 0 }) + pic("owl-talk", 356, 640, 385, { rot: 0 }),
+        talk: [["", "이번 1월 연말정산부터<br>부모님 소득 300만원까지 돼요?"], ["문서 찾는 부엉이", "그건 <em>2027년 소득</em>부터예요<br>이번 1월은 <em>100만원</em> 그대로!", "r"]] },
+      { bg: "#e6e1f7",
+        scene: burst(250, 360, 12, 60, 400, "#f6f2ff") + pic("cat-excited", 112, 605, 340, { rot: 0 })
+          + pic("owl-point-left", 338, 605, 385, { flip: true }),
+        talk: [["문서 찾는 부엉이", "날짜별로<br>따라와 봐요!", "r"]] },
+    ],
+  },
   "hometax-tax-invoice-late-penalty": {
     picScale: 1,
     title: "세금계산서 늦게 끊으면 <b>가산세 얼마?</b>",

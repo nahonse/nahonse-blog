@@ -6,6 +6,7 @@
 //   고양이(정면): happy 볼 손, hero 두 손 볼(홈), cheer 만세, wave 인사, wonder 갸웃, surprise 놀람, panic 당황, dizzy 어질(휴대폰), shock 질림, tired 지침, sit 앉기, guide 서류 가리키기, moneybags 돈주머니, papers 서류 더미, phone-relief 안도, calendar 달력(왼쪽에 달력), sleep-desk 책상에서 졸기
 //   강아지(왼쪽 봄): talk 말하기, point-left 가리키기, checklist 체크리스트, rub 머리 긁기, reach 손 내밀기, cashier 카드단말기, board 화이트보드(왼쪽), handover 서류 건네기, thumbsup 엄지, laptop-point 노트북(왼쪽), coffee 커피
 //   강아지(그 밖): point-right 오른쪽 가리키기, yay 만세, hero 두 팔(홈), cheer 주먹, think 생각(?), wave 인사
+//   부엉이(2026-12-25, 국세청 답변을 찾아 읽어 주는 "문서 찾는 부엉이", 왼쪽 봄): owl-talk 말하기, owl-point-left 가리키기(서류철), owl-read 문서 읽기, owl-search 돋보기. 국세청 직원처럼 보이는 로고·제복은 넣지 않는다
 //   마주 보기: 왼쪽 고양이는 오른쪽 보는 그림, 오른쪽 강아지는 왼쪽 보는 그림(뒤집지 않음). 칸마다 동작·배경·소품을 바꾼다(11/25 사용자 지적).
 //   캡처 설명 장 강아지 기본값은 dog-point-left(말풍선이 왼쪽). 장마다 바꾸려면 슬라이드에 guide_pic.
 const L = 'stroke="#1e1e1e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';

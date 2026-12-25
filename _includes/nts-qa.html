@@ -1,0 +1,5 @@
+{%- comment -%} 국세청 답변 사례: 고양이가 묻고 부엉이가 답변 문서를 읽어 주는 상자. {% include nts-qa.html q="질문" a="답변 요지" doc="문서번호 (날짜)" url="taxlaw 주소" %} {%- endcomment -%}
+<div class="nts-qa">
+  <div class="nts-qa-row"><img src="{{ "/assets/toon/cat-listen.png" | relative_url }}" alt="" width="64" height="80" loading="lazy"><p><b>이렇게 물었어요</b>{{ include.q }}</p></div>
+  <div class="nts-qa-row is-a"><img src="{{ "/assets/toon/owl-read.png" | relative_url }}" alt="" width="64" height="80" loading="lazy"><p><b>국세청은 이렇게 답했어요</b>{{ include.a }}<a href="{{ include.url }}" target="_blank" rel="noopener">{{ include.doc }} 원문 보기</a></p></div>
+</div>

@@ -81,6 +81,6 @@ description: 개인사업자를 막 시작한 사장님이 홈택스에서 해 �
 {% include step-card.html slug="hometax-payment-certificate" note="낸 세금 내역 증명" %}
 </div>
 
-분야별로 모아 보려면 [세금계산서](/topics/invoice/) · [민원증명](/topics/cert/) · [부가가치세](/topics/vat/) · [종합소득세](/topics/income/) 모음을 보세요.
+분야별로 모아 보려면 [세금계산서](/topics/invoice/) · [민원증명](/topics/cert/) · [부가가치세](/topics/vat/) · [종합소득세](/topics/income/) · [국세청 답변 사례](/topics/answers/) 모음을 보세요.
 
 > 이 페이지는 세무사가 아닌 개인이 국세청 자료를 바탕으로 정리한 글 모음이에요. 개별 상황은 국세상담센터(126)에 문의하세요.
